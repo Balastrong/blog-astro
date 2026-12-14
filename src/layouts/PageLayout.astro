@@ -9,12 +9,13 @@ import { type MetaSEO } from '~/types';
 
 export type Props = {
   meta?: MetaSEO;
+  lang?: string;
 };
 
-const { meta } = Astro.props;
+const { meta, lang } = Astro.props;
 ---
 
-<Layout {meta}>
+<Layout {meta} {lang}>
   <slot name="header">
     <Header {...headerData} isSticky showToggleTheme />
   </slot>

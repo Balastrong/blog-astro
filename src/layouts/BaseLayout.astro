@@ -10,14 +10,15 @@ import { SITE } from '~/config.mjs';
 
 export type Props = {
   meta?: MetaSEO;
+  lang?: string;
 };
 
-const { meta = {} } = Astro.props;
-const { language = 'en', textDirection = 'ltr' } = SITE;
+const { meta = {}, lang = SITE.language } = Astro.props;
+const { textDirection } = SITE;
 ---
 
 <!DOCTYPE html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang={lang} dir={textDirection} class="2xl:text-[20px]">
   <head>
     <MetaTags {...meta} />
     <script>

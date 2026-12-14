@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import heroBanner from 'src/assets/images/hero-banner.png';
 
 type CallToAction = {
@@ -25,13 +25,12 @@ const {
   callToAction2 = await Astro.slots.render('callToAction2'),
   image = await Astro.slots.render('image'),
 } = Astro.props;
+const background = await getImage({ src: heroBanner, format: 'webp' });
 ---
-
-<link rel="preload" as="image" href={heroBanner.src} fetchpriority="high" />
 
 <section class="relative md:-mt-[95px]">
   <div class="absolute inset-0 z-0 pointer-events-none opacity-25" aria-hidden="true">
-    <div class="absolute inset-0 bg-cover bg-left bg-no-repeat" style={`background-image: url('${heroBanner.src}')`}>
+    <div class="absolute inset-0 bg-cover bg-left bg-no-repeat" style={`background-image: url('${background.src}')`}>
     </div>
     <div class="absolute top-1/2 inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-slate-900">
     </div>

@@ -9,7 +9,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import { type MetaSEO, type Post } from '~/types';
 import { fetchPosts, findPostsInSeries, findSimilarPosts } from '~/utils/blog';
 import { findImage } from '~/utils/images';
-import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getBlogPermalink, getCanonical, getPermalink } from '~/utils/permalinks';
 
 export async function getStaticPaths() {
   if (BLOG?.disabled || BLOG?.post?.disabled) {
@@ -63,7 +63,8 @@ const meta: MetaSEO = {
     },
     headline: meta.title,
     description: meta.description,
-    image: meta.image ? (typeof meta.image === 'string' ? meta.image : meta.image.src) : undefined,
+    image: meta.image ? new URL(typeof meta.image === 'string' ? meta.image : meta.image.src, Astro.site).href : undefined,
+    inLanguage: post.language,
     datePublished: post.publishDate.toISOString(),
     dateModified: post.publishDate.toISOString(),
     author: {
@@ -100,7 +101,7 @@ const meta: MetaSEO = {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://leonardomontini.dev/blog',
+        item: getCanonical(getBlogPermalink()),
       },
       {
         '@type': 'ListItem',
@@ -112,7 +113,7 @@ const meta: MetaSEO = {
   }}
 />
 
-<Layout {meta}>
+<Layout {meta} lang={post.language}>
   <TopProgress client:only />
   <SinglePost post={post} image={meta.image} url={url} />
   <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-5">

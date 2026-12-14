@@ -94,7 +94,8 @@ const { post, image, url } = Astro.props;
               alt={post.description || ''}
               width={900}
               height={506}
-              loading="lazy"
+              loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </div>

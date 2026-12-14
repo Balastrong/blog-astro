@@ -1,4 +1,4 @@
-import { defineConfig, passthroughImageService } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import autoprefixer from 'autoprefixer';
 import icon from 'astro-icon';
@@ -9,7 +9,7 @@ import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import { readingTimeRemarkPlugin } from './src/utils/frontmatter.mjs';
 
-import { SITE } from './src/config.mjs';
+import { BLOG, SITE } from './src/config.mjs';
 
 export default defineConfig({
   site: SITE.origin,
@@ -18,16 +18,22 @@ export default defineConfig({
   output: 'static',
   compressHTML: true,
 
-  image: {
-    service: passthroughImageService(),
-  },
-
   markdown: {
     processor: unified({ remarkPlugins: [readingTimeRemarkPlugin] }),
   },
 
   integrations: [
-    sitemap(),
+    sitemap({
+      filter: (url) => {
+        const [section, page] = new URL(url).pathname.split('/').filter(Boolean);
+
+        if (section === BLOG.tag.pathname) return !BLOG.tag.noindex;
+        if (section === BLOG.series.pathname) return !BLOG.series.noindex;
+        if (section === BLOG.list.pathname) return !BLOG.list.noindex && page === undefined;
+
+        return true;
+      },
+    }),
     mdx(),
     react(),
     ...(SITE.googleAnalyticsId ? [partytown({ config: { forward: ['dataLayer.push', 'gtag'] } })] : []),

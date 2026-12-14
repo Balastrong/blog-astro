@@ -5,7 +5,7 @@ const CONFIG = {
 
   origin: 'https://leonardomontini.dev',
   basePathname: '/',
-  trailingSlash: false,
+  trailingSlash: true,
 
   title: 'Leonardo Montini',
   description:

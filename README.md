@@ -14,3 +14,5 @@ Use the Node version in [`.nvmrc`](./.nvmrc), install dependencies with `pnpm in
 - `DEV_NO_YOUTUBE_API=true pnpm build` uses sample video data for local builds. Production builds can use `YOUTUBE_API_KEY` and `GITHUB_TOKEN` to populate videos and repository listings.
 
 The [content collections](./src/content.config.ts) load posts and newsletter issues from `src/content/`. Keep published post slugs and paths stable when editing or translating articles so existing links continue to work.
+
+Use the permalink helpers for page URLs: Netlify serves pages with a trailing slash. The sitemap omits tag, series, and paginated blog pages marked `noindex`.
