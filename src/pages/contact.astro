@@ -1,43 +1,47 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 import { Icon } from 'astro-icon/components';
 import type { MetaSEO } from '~/types';
 import contactBanner from 'src/assets/images/banner-contact.png';
 import { Schema } from 'astro-seo-schema';
-import propic from 'src/assets/images/propic-blue.jpg';
+import portrait from 'src/assets/images/contact-portrait.webp';
 import { SITE } from '~/config.mjs';
 import { blueskyUrl, linkedinUrl, twitterUrl, youTubeChannelUrl } from '~/data';
 
 const meta: MetaSEO = {
   title: 'Contact Me',
-  description: 'Get in touch with Leonardo Montini (Balastrong) for questions, mentorship, or paid services.',
+  description: 'Contact Leonardo Montini about team workshops, frontend consulting, conference talks, mentoring or YouTube sponsorships.',
   image: contactBanner,
   author: 'Leonardo Montini',
 };
 
 const services = [
   {
-    title: 'Corporate Training & Consulting',
+    title: 'Training & consulting',
     description:
-      'Level up your engineering team with tailored workshops on the <b>TanStack</b> ecosystem (Router, Start, Form, Query), <b>AI-assisted development</b> (Copilot, MCP), and modern <b>Frontend Architecture</b>.',
+      'I run hands-on workshops on TanStack and GitHub Copilot. I also help teams work through frontend architecture decisions in their own codebase.',
+    link: { text: 'Explore my TanStack tutorials', href: getPermalink('/tanstack') },
     icon: 'tabler:briefcase',
   },
   {
-    title: 'Conference Speaking',
+    title: 'Conference speaking',
     description:
-      'Engaging technical and inspirational talks on <b>Web Development</b>, <b>AI Tools for Developers</b>, and <b>Open Source</b>, perfect for conferences, meetups, and corporate events.',
+      'I speak about web development, AI tools and open source. If you’re organizing an event, tell me the date, location and who’ll be in the room.',
+    link: { text: 'Browse past talks and recordings', href: getPermalink('/speaking') },
     icon: 'tabler:microphone-2',
   },
   {
-    title: '1:1 Mentorship',
+    title: '1:1 mentorship',
     description:
-      'Personalized guidance to boost your career in <b>Frontend</b>, <b>DevRel</b>, or <b>AI-assisted development</b>.',
+      'Bring a project, a tricky frontend problem or a question about moving into DevRel. We’ll work through it together and pick a concrete next step.',
     icon: 'tabler:school',
   },
   {
-    title: 'YouTube Sponsorships',
+    title: 'YouTube sponsorships',
     description:
-      'Promote your product to a focused audience of developers through my YouTube content on <b>Web Development</b>, <b>Open Source</b>, and <b>Artificial Intelligence</b>.',
+      'I make videos for developers who like to learn by building. Send me a link to your tool and an example of what someone could build with it.',
+    link: { text: 'Watch DevLeonardo on YouTube', href: youTubeChannelUrl },
     icon: 'tabler:brand-youtube',
   },
 ];
@@ -49,7 +53,7 @@ const services = [
     '@type': 'Person',
     name: 'Leonardo Montini',
     url: 'https://leonardomontini.dev',
-    image: SITE.origin + propic.src,
+    image: SITE.origin + portrait.src,
     jobTitle: 'Software Engineer & DevRel',
     sameAs: [blueskyUrl, youTubeChannelUrl, linkedinUrl, twitterUrl],
     knowsAbout: [
@@ -83,69 +87,39 @@ const services = [
 />
 
 <Layout {meta}>
-  <section class="relative">
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 mb-12 flex flex-col gap-4">
-      <header class="page-intro">
-          <p class="eyebrow">Contact</p>
-          <h1>Let's Work <span class="ink">Together</span></h1>
-          <p>
-            I help teams grow, share knowledge at events, and mentor developers. If any of the above resonates, I'd love
-            to hear from you.
-          </p>
-      </header>
-
-      <!-- Services Section -->
-      <div class="mb-12">
-        <div class="grid gap-6 lg:grid-cols-2 lg:max-w-6xl max-w-4xl mx-auto">
-          {
-            services.map((service) => (
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                class="panel group"
-              >
-                <div class="p-5 sm:p-7 flex flex-col sm:flex-row items-start gap-4">
-                  <div class="shrink-0 w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-400/10 flex items-center justify-center group-hover:bg-blue-700 transition-colors">
-                    <Icon
-                      name={service.icon}
-                      class="w-6 h-6 text-primary dark:text-blue-200 group-hover:text-white transition-colors"
-                    />
-                  </div>
-                  <div class="flex-1">
-                    <h3 class="text-xl font-bold mb-2 group-hover:text-primary dark:group-hover:text-blue-200 transition-colors duration-300">
-                      {service.title}
-                    </h3>
-                    <p
-                      class="text-gray-600 dark:text-slate-400 text-base leading-relaxed"
-                      set:html={service.description}
-                    />
-                  </div>
-                </div>
+  <div class="mx-auto max-w-2xl lg:max-w-6xl px-5 sm:px-8 py-6 sm:py-10 lg:py-12 grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-20">
+    <header class="self-start lg:sticky lg:top-24">
+      <img src={portrait.src} alt="Leonardo Montini" width={portrait.width} height={portrait.height}
+        class="w-full max-w-[400px] rounded-2xl" fetchpriority="high" />
+      <h1 class="mt-5 text-4xl sm:text-6xl lg:text-5xl font-bold tracking-tighter dark:text-white">
+        Let's work <span class="ink">together</span>
+      </h1>
+      <p class="mt-5 sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+        Hi, I'm Leonardo. Tell me what you're working on and where I can help. A few lines on LinkedIn are enough to get started.
+      </p>
+      <a href={linkedinUrl} target="_blank" rel="noreferrer" class="btn btn-primary mt-6 gap-2">
+        <Icon name="tabler:brand-linkedin" class="w-5 h-5" />
+        Message me on LinkedIn
+      </a>
+    </header>
+    <ul class="divide-y divide-slate-200 dark:divide-slate-700 border-t lg:border-t-0 border-slate-200 dark:border-slate-700">
+      {services.map(({ title, description, icon, link }) => (
+        <li class="flex gap-4 py-7 lg:first:pt-0 last:pb-0">
+          <div class="shrink-0 w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-400/10 grid place-items-center text-blue-700 dark:text-blue-300">
+            <Icon name={icon} class="w-5 h-5" />
+          </div>
+          <div>
+            <h2 class="text-xl font-bold tracking-tight dark:text-white">{title}</h2>
+            <p class="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
+            {link && (
+              <a href={link.href} class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline">
+                {link.text}
+                <Icon name={link.href === youTubeChannelUrl ? 'tabler:arrow-up-right' : 'tabler:arrow-right'} class="shrink-0 w-4 h-4" />
               </a>
-            ))
-          }
-        </div>
-      </div>
-
-      <!-- CTA Section -->
-      <div class="rounded-3xl bg-gradient-to-br from-blue-50 to-slate-50 dark:from-blue-950/60 dark:to-slate-800/50 py-10 px-5">
-        <div class="max-w-xl mx-auto text-center">
-          <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">Let's talk on LinkedIn</h2>
-          <p class="text-gray-600 dark:text-slate-400 mb-8">
-            The best way to reach me is a direct message. I read every one.
-          </p>
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            class="btn btn-primary inline-flex items-center justify-center px-8 py-4 text-lg font-semibold"
-          >
-            <Icon name="tabler:brand-linkedin" class="w-5 h-5 mr-2" />
-            Send me a message
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
 </Layout>
