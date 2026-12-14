@@ -14,7 +14,7 @@ const { callToAction, callToAction2 } = Astro.props;
     <div class="mt-7 flex flex-wrap gap-3">
       {[callToAction, callToAction2].map(({ text, href, icon, isExternal }, index) => (
         <a
-          class:list={['btn gap-2', index === 0 && 'btn-primary']}
+          class:list={['btn gap-1.5 px-3 text-sm sm:gap-2 sm:px-6 sm:text-base', index === 0 && 'btn-primary']}
           href={href}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener' : undefined}

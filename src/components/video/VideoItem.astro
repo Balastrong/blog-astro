@@ -1,57 +1,45 @@
 ---
 import { Picture } from 'astro:assets';
 
-import { BLOG } from '~/config.mjs';
+import { Icon } from 'astro-icon/components';
 import type { YouTubePlaylistItemSnippet } from '~/types';
 
 import { getThumbnailUrl, getVideoUrl } from '~/libs/youtube';
 
 export type Props = {
   video: YouTubePlaylistItemSnippet;
+  featured: boolean;
 };
 
-const { video } = Astro.props;
+const { video, featured } = Astro.props;
 
 const thumbnail = getThumbnailUrl(video);
 const videoUrl = getVideoUrl(video);
 const videoTitle = video.title.replaceAll('&amp;', '&');
-const videoDescription = video.description;
 ---
 
-<article class="mb-6 transition">
-  <div class="preview">
-    {
-      thumbnail && (
-        <a href={videoUrl} target="_blank">
-          <Picture
-            src={thumbnail}
-            widths={[400, 900]}
-            width={400}
-            height={224}
-            sizes="(max-width: 900px) 400px, 900px"
-            alt={videoTitle}
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-      )
-    }
+<a href={videoUrl} target="_blank" rel="noopener"
+  class:list={['group', featured ? 'block sm:col-span-2' : 'flex items-center gap-3 sm:block']}>
+  <div class:list={['relative overflow-hidden rounded-xl', !featured && 'w-28 shrink-0 sm:w-full']}>
+    <Picture
+      src={thumbnail}
+      widths={featured ? [480, 800, 1280] : [240, 400, 640]}
+      width={featured ? 800 : 400}
+      height={featured ? 450 : 225}
+      sizes={featured ? '(min-width: 1152px) 704px, (min-width: 1024px) 61vw, 95vw' : '(min-width: 1024px) 330px, (min-width: 640px) 45vw, 112px'}
+      alt=""
+      class="w-full aspect-video object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+    {featured && (
+      <span class="absolute inset-0 m-auto grid place-items-center w-14 h-14 rounded-full bg-slate-950/80 text-white group-hover:bg-blue-700 transition-colors">
+        <Icon name="tabler:player-play-filled" class="w-6 h-6" />
+      </span>
+    )}
   </div>
-  <h3 class="mb-2 text-xl font-bold leading-tight sm:text-2xl font-heading">
-    {
-      BLOG?.post?.disabled ? (
-        videoTitle
-      ) : (
-        <a
-          href={videoUrl}
-          target="_blank"
-        >
-          {videoTitle}
-        </a>
-      )
-    }
+  <h3 class:list={['font-bold tracking-tight leading-snug dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300',
+    featured ? 'mt-3 text-xl sm:text-2xl' : 'sm:mt-2 text-sm sm:text-base']}>
+    {videoTitle}
   </h3>
-  <p class="text-muted dark:text-slate-400 leading-relaxed">
-    {videoDescription.slice(0, 100)}{videoDescription.length > 100 ? '...' : ''}
-  </p>
-</article>
+</a>
