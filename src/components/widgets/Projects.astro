@@ -21,8 +21,11 @@ const {
 const promises = repositories?.map(async ({ owner, repo }) => await getRepoData(owner, repo));
 
 const items = (await Promise.allSettled(promises))
-  .filter((res) => res.status === 'fulfilled')
-  .map((res) => res.value)
+  .flatMap((res) => {
+    if (res.status === 'fulfilled') return [res.value];
+    console.warn('Skipping GitHub project:', res.reason);
+    return [];
+  })
   .sort((a, b) => b.repoData.stargazers_count - a.repoData.stargazers_count);
 ---
 
@@ -95,7 +98,7 @@ const items = (await Promise.allSettled(promises))
                 stargazers_count,
                 html_url,
               },
-              pullRequests,
+              pullRequestCount,
             }) => (
               <div class="relative flex flex-col p-6 bg-white dark:bg-slate-900 rounded-xl shadow-lg hover:shadow-md transition border border-transparent dark:border-slate-800">
                 <div class="flex items-start gap-2">
@@ -116,14 +119,14 @@ const items = (await Promise.allSettled(promises))
                 </div>
                 {description && <p class="text-muted dark:text-gray-400 mt-4" set:html={description} />}
 
-                {pullRequests.total_count > 0 ? (
+                {pullRequestCount && pullRequestCount > 0 ? (
                   <a
                     href={`${html_url}/pulls?q=is%3Apr+is%3Aclosed+author%3ABalastrong`}
                     class="pt-4 mt-auto text-sm font-semibold text-primary dark:text-blue-200 hover:underline"
                     target="_blank"
                     data-analytics={'project-prs-' + name}
                   >
-                    {pullRequests.total_count} Pull Requests
+                    {pullRequestCount} Pull Requests
                   </a>
                 ) : null}
               </div>

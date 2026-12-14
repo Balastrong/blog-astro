@@ -1,27 +1,14 @@
-import { type Post } from '~/types';
+import type { ImageMetadata } from 'astro';
+import type { Post } from '~/types';
 
-const load = async function () {
-  let images: Record<string, () => Promise<unknown>> | undefined = undefined;
-  try {
-    images = import.meta.glob('~/content/post/**');
-  } catch (e) {
-    // continue regardless of error
-  }
-  return images;
-};
-
-let _images;
-
-/** */
-export const fetchLocalImages = async () => {
-  _images = _images || load();
-  return await _images;
-};
+const images = import.meta.glob<ImageMetadata>('/src/{assets,content/post}/**/*.{avif,gif,jpeg,jpg,png,svg,webp}', {
+  import: 'default',
+});
 
 /** */
 export const findImage = async ({ image: imagePath, id: postId }: Pick<Post, 'image' | 'id'>) => {
   if (typeof imagePath !== 'string') {
-    return null;
+    return;
   }
 
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://') || imagePath.startsWith('/')) {
@@ -29,10 +16,9 @@ export const findImage = async ({ image: imagePath, id: postId }: Pick<Post, 'im
   }
 
   if (!imagePath.startsWith('~/assets') && !imagePath.startsWith('./')) {
-    return null;
-  } // For now only consume images using ~/assets alias (or absolute)
+    return;
+  }
 
-  const images = await fetchLocalImages();
   let key = imagePath.replace('~/', '/src/');
 
   if (imagePath.startsWith('./') && !!postId) {
@@ -42,5 +28,5 @@ export const findImage = async ({ image: imagePath, id: postId }: Pick<Post, 'im
     key = `/src/content/post/${postPath}/${image}`;
   }
 
-  return typeof images[key] === 'function' ? (await images[key]())['default'] : null;
+  return images[key]?.();
 };

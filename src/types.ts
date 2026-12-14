@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { Language } from './content/config';
-import type { AstroSeoProps } from '@astrolib/seo';
+import type { Language } from './utils/blog';
 
 export type Post = {
   id: string;
@@ -61,7 +60,7 @@ export type MetaSEO = {
 
   ogType?: string;
 
-  languageAlternates?: AstroSeoProps['languageAlternates'];
+  languageAlternates?: Array<{ href: string; hreflang: string }>;
 
   publishDate?: Date;
   tags?: string[];

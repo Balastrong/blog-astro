@@ -17,7 +17,7 @@ export async function getStaticPaths() {
   return issues.map((issue) => {
     return {
       params: {
-        page: issue.id,
+        page: String(issue.id),
       },
       props: {
         issue,

@@ -1,9 +1,6 @@
 ---
-import { AstroSeo } from '@astrolib/seo';
-
 import { SITE } from '~/config.mjs';
 import { type MetaSEO } from '~/types';
-import { getRelativeUrlByFilePath } from '~/utils/directories';
 import { getAsset, getCanonical } from '~/utils/permalinks';
 
 import CustomStyles from '~/components/CustomStyles.astro';
@@ -37,13 +34,7 @@ const {
 
 const pageTitle = `${title}${dontUseTitleTemplate ? '' : ` | ${SITE.name}`}`;
 
-const image =
-  typeof _image === 'string'
-    ? new URL(_image, Astro.site)
-    : _image && typeof _image['src'] !== 'undefined'
-    ? // @ts-ignore
-      new URL(getRelativeUrlByFilePath(_image.src), Astro.site)
-    : null;
+const image = _image ? new URL(typeof _image === 'string' ? _image : _image.src, Astro.site).href : null;
 
 const analyticsId = SITE.googleAnalyticsId;
 const collectAnalytics = SITE.collectAnalytics
@@ -64,41 +55,31 @@ const collectAnalytics = SITE.collectAnalytics
 {publishDate && <meta property="article:modified_time" content={publishDate.toISOString()} />}
 {tags && tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
-<AstroSeo
-  title={pageTitle}
-  titleTemplate={'%s'}
-  description={description}
-  canonical={String(canonical)}
-  noindex={noindex}
-  nofollow={nofollow}
-  languageAlternates={languageAlternates}
-  openGraph={{
-    url: String(canonical),
-    title: pageTitle,
-    description: description,
-    type: ogType,
-    images: image
-      ? [
-          {
-            url: image.toString(),
-            alt: pageTitle,
-            width: 1200,
-            height: 630,
-            type: 'image/png',
-          },
-        ]
-      : undefined,
-    site_name: pageTitle,
-    article: {
-      authors: [author ?? 'Leonardo Montini'],
-    },
-  }}
-  twitter={{
-    handle: '@balastrong',
-    // site: '@site',
-    cardType: image ? 'summary_large_image' : undefined,
-  }}
-/>
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={`${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`} />
+<link rel="canonical" href={String(canonical)} />
+{languageAlternates?.map(({ href, hreflang }) => <link rel="alternate" href={href} hreflang={hreflang} />)}
+
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={String(canonical)} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={pageTitle} />
+<meta property="og:article:author" content={author ?? 'Leonardo Montini'} />
+{
+  image && (
+    <>
+      <meta property="og:image" content={image} />
+      <meta property="og:image:alt" content={pageTitle} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:type" content="image/png" />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}
+<meta name="twitter:creator" content="@balastrong" />
 
 <CustomStyles />
 

@@ -1,11 +1,12 @@
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import type { Post } from '~/types';
 import { cleanSlug, trimSlash, POST_PERMALINK_PATTERN } from './permalinks';
 import { seriesNames } from '~/data';
-import { LANGUAGES, type Language } from '~/content/config';
 
-const generatePermalink = async ({ id, slug, publishDate, series }) => {
+const LANGUAGES = ['en', 'it', 'es'] as const;
+export type Language = (typeof LANGUAGES)[number];
+
+const generatePermalink = ({ id, slug, publishDate, series }: Pick<Post, 'id' | 'slug' | 'publishDate' | 'series'>) => {
   const year = String(publishDate.getFullYear()).padStart(4, '0');
   const month = String(publishDate.getMonth() + 1).padStart(2, '0');
   const day = String(publishDate.getDate()).padStart(2, '0');
@@ -42,14 +43,15 @@ const getLanguageFromId = (id: string): Language => {
 };
 
 const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> => {
-  const { id, slug: rawSlug, data } = post;
-  const { Content, remarkPluginFrontmatter } = await post.render();
+  const { id, data } = post;
+  const { Content, remarkPluginFrontmatter } = await render(post);
 
   const language = getLanguageFromId(id);
 
-  const youtubeId = post.body.match(/<YouTube.*?id="(.*?)".*?>/g)?.map((match) => match.match(/id="(.*?)"/)?.[1])?.[0];
+  const youtubeId = post.body?.match(/<YouTube.*?id="(.*?)".*?>/)?.[1];
 
   const {
+    slug: customSlug,
     tags: rawTags = [],
     series: rawSeries,
     author = 'Leonardo Montini',
@@ -57,7 +59,8 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     ...rest
   } = data;
 
-  const slug = cleanSlug(rawSlug.split('/').pop());
+  const rawSlug = customSlug ?? id.replace(/\.(md|mdx)$/, '').replace(/\/index$/, '');
+  const slug = cleanSlug(rawSlug.split('/').at(-1));
   const publishDate = new Date(rawPublishDate);
   const series = rawSeries ? cleanSlug(rawSeries) : undefined;
   const tags = rawTags.map((tag: string) => cleanSlug(tag));
@@ -78,18 +81,16 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     Content,
     // or 'body' in case you consume from API
 
-    permalink: await generatePermalink({ id, slug, publishDate, series }),
+    permalink: generatePermalink({ id, slug, publishDate, series }),
     readingTime: remarkPluginFrontmatter?.readingTime,
   };
 };
 
 const load = async function (): Promise<Post[]> {
-  const posts = await getCollection('post');
+  const posts = await getCollection('post', ({ data }) => !data.draft);
   const normalizedPosts = posts.map(async (post) => await getNormalizedPost(post));
 
-  const results = (await Promise.all(normalizedPosts))
-    .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
-    .filter((post) => !post.draft);
+  const results = (await Promise.all(normalizedPosts)).sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf());
 
   const groupedPosts: Record<string, Post[]> = {};
   results.forEach((post) => {

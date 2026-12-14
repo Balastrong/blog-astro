@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 
 import PostTags from '~/components/blog/Tags.astro';
@@ -14,10 +15,11 @@ import { getTransitionName } from '~/utils/blog';
 
 export type Props = {
   post: Post;
+  image?: ImageMetadata | string;
   url: string | URL;
 };
 
-const { post, url } = Astro.props;
+const { post, image, url } = Astro.props;
 ---
 
 <section class="pt-8 sm:pt-12 mx-auto">
@@ -82,10 +84,10 @@ const { post, url } = Astro.props;
       </p>
 
       {
-        post.image ? (
+        image ? (
           <div transition:name={getTransitionName(post, 'image')} transition:persist>
             <Picture
-              src={post.image}
+              {...(typeof image === 'string' ? { src: image, width: 900, height: 506 } : { src: image })}
               class="max-w-full lg:max-w-6xl mx-auto mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
               widths={[400, 900]}
               sizes="(max-width: 900px) 400px, 900px"

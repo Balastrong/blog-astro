@@ -1,32 +1,29 @@
-import type { GitHubPullRequest, GitHubRepository } from '~/types';
+import type { GitHubRepository } from '~/types';
 
 const gitHubApiUrl = 'https://api.github.com/repos/';
 
 export async function getRepoData(owner: string, repo: string) {
-  const repoDataPromise = fetch(gitHubApiUrl + owner + '/' + repo, {
-    headers: {
-      Authorization: `Bearer ${import.meta.env.GITHUB_TOKEN}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-  });
-
-  const pullRequestsPromise = fetch(
-    `https://api.github.com/search/issues?q=is:pr+repo:${owner}/${repo}+author:Balastrong`,
-    {
-      headers: {
-        Authorization: `Bearer ${import.meta.env.GITHUB_TOKEN}`,
-        'X-GitHub-Api-Version': '2022-11-28',
-      },
-    }
-  );
-
+  const token = import.meta.env.GITHUB_TOKEN;
+  const headers = {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const name = `${owner}/${repo}`;
   const [repoResponse, pullRequestResponse] = await Promise.all([
-    (await repoDataPromise).json(),
-    (await pullRequestsPromise).json(),
+    fetch(gitHubApiUrl + name, { headers }),
+    fetch(`https://api.github.com/search/issues?q=is:pr+repo:${name}+author:Balastrong`, { headers }),
   ]);
 
-  return {
-    repoData: repoResponse as GitHubRepository,
-    pullRequests: pullRequestResponse as { items: GitHubPullRequest[]; total_count: number },
-  };
+  if (!repoResponse.ok) {
+    throw new Error(`GitHub repository ${name}: HTTP ${repoResponse.status}`);
+  }
+
+  const repoData: GitHubRepository = await repoResponse.json();
+  if (!pullRequestResponse.ok) {
+    console.warn(`GitHub pull requests for ${name}: HTTP ${pullRequestResponse.status}`);
+    return { repoData };
+  }
+
+  const { total_count: pullRequestCount }: { total_count: number } = await pullRequestResponse.json();
+  return { repoData, pullRequestCount };
 }

@@ -114,7 +114,7 @@ const meta: MetaSEO = {
 
 <Layout {meta}>
   <TopProgress client:only />
-  <SinglePost post={{ ...post, image: meta.image as string | undefined }} url={url} />
+  <SinglePost post={post} image={meta.image} url={url} />
   <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-5">
     {
       post.series && (

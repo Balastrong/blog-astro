@@ -31,7 +31,7 @@ const link = !BLOG?.post?.disabled ? getPermalink(post.permalink, 'post') : '';
         >
           {image && (
             <Picture
-              src={image}
+              {...(typeof image === 'string' ? { src: image, width: 400, height: 224 } : { src: image })}
               class="absolute inset-0 object-cover w-full mb-6 rounded shadow-lg bg-gray-400 dark:bg-slate-700"
               widths={[400, 900]}
               sizes="(max-width: 900px) 400px, 900px"

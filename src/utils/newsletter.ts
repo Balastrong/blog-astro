@@ -1,15 +1,15 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import type { NewsletterIssue } from '~/types';
 
 const getNormalizedPost = async (issue: CollectionEntry<'newsletter'>): Promise<NewsletterIssue> => {
   const { id: rawId, data } = issue;
-  const { Content, remarkPluginFrontmatter } = await issue.render();
+  const { Content, remarkPluginFrontmatter } = await render(issue);
 
   const { publishDate: rawPublishDate = new Date(), ...rest } = data;
 
   const publishDate = new Date(rawPublishDate);
 
-  const id = +rawId.split('.')[0];
+  const id = Number(rawId);
 
   if (isNaN(id)) {
     throw new Error(`Invalid newsletter issue ID: ${rawId}`);
@@ -25,14 +25,10 @@ const getNormalizedPost = async (issue: CollectionEntry<'newsletter'>): Promise<
 };
 
 const load = async function (): Promise<NewsletterIssue[]> {
-  const posts = await getCollection('newsletter');
+  const posts = await getCollection('newsletter', ({ data }) => !data.draft);
   const normalizedPosts = posts.map(async (post) => await getNormalizedPost(post));
 
-  const results = (await Promise.all(normalizedPosts))
-    .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
-    .filter((post) => !post.draft);
-
-  return results;
+  return (await Promise.all(normalizedPosts)).sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf());
 };
 
 let _issues: NewsletterIssue[];

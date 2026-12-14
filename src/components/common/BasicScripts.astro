@@ -95,24 +95,17 @@ import { SITE } from '~/config.mjs';
       }
     });
 
-    function appyHeaderStylesOnScroll() {
-      const header = document.getElementById('header');
-      if (lastKnownScrollPosition > 60 && !header.classList.contains('scroll')) {
-        document.getElementById('header').classList.add('scroll');
-      } else if (lastKnownScrollPosition <= 60 && header.classList.contains('scroll')) {
-        document.getElementById('header').classList.remove('scroll');
-      }
+    function applyHeaderStylesOnScroll() {
+      document.getElementById('header')?.classList.toggle('scroll', lastKnownScrollPosition > 60);
       ticking = false;
     }
-    appyHeaderStylesOnScroll();
+    applyHeaderStylesOnScroll();
 
     attachEvent([document], 'scroll', function () {
       lastKnownScrollPosition = window.scrollY;
 
       if (!ticking) {
-        window.requestAnimationFrame(() => {
-          appyHeaderStylesOnScroll();
-        });
+        window.requestAnimationFrame(applyHeaderStylesOnScroll);
         ticking = true;
       }
     });

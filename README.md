@@ -3,3 +3,14 @@
 Hello! This is the source code of my homepage, built with [Astro](https://astro.build/)!
 
 You can find the deployed version at [https://leonardomontini.dev/](https://leonardomontini.dev/).
+
+## Development
+
+Use the Node version in [`.nvmrc`](./.nvmrc), install dependencies with `pnpm install`, and run `pnpm dev`.
+
+- Dependency updates only resolve releases at least 24 hours old, as configured in [pnpm-workspace.yaml](./pnpm-workspace.yaml).
+- `pnpm build` generates the static site in `dist/`, which Netlify publishes. Netlify Functions are deployed separately.
+- `pnpm check` checks Astro and TypeScript files, and `pnpm test --run` runs the unit tests.
+- `DEV_NO_YOUTUBE_API=true pnpm build` uses sample video data for local builds. Production builds can use `YOUTUBE_API_KEY` and `GITHUB_TOKEN` to populate videos and repository listings.
+
+The [content collections](./src/content.config.ts) load posts and newsletter issues from `src/content/`. Keep published post slugs and paths stable when editing or translating articles so existing links continue to work.

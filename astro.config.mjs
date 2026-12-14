@@ -1,8 +1,8 @@
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { defineConfig, passthroughImageService } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
+import autoprefixer from 'autoprefixer';
 import icon from 'astro-icon';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from 'tailwindcss';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
@@ -11,46 +11,33 @@ import { readingTimeRemarkPlugin } from './src/utils/frontmatter.mjs';
 
 import { SITE } from './src/config.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-const whenExternalScripts = (items = []) =>
-  SITE.googleAnalyticsId ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
-
 export default defineConfig({
   site: SITE.origin,
   base: SITE.basePathname,
 
   output: 'static',
+  compressHTML: true,
 
   image: {
     service: passthroughImageService(),
   },
 
   markdown: {
-    remarkPlugins: [readingTimeRemarkPlugin],
+    processor: unified({ remarkPlugins: [readingTimeRemarkPlugin] }),
   },
 
   integrations: [
-    tailwind({
-      config: {
-        applyBaseStyles: false,
-      },
-    }),
     sitemap(),
     mdx(),
     react(),
-    ...whenExternalScripts(() =>
-      partytown({
-        config: { forward: ['dataLayer.push', 'gtag'] },
-      })
-    ),
+    ...(SITE.googleAnalyticsId ? [partytown({ config: { forward: ['dataLayer.push', 'gtag'] } })] : []),
     icon(),
   ],
 
   vite: {
-    resolve: {
-      alias: {
-        '~': path.resolve(__dirname, './src'),
+    css: {
+      postcss: {
+        plugins: [tailwindcss(), autoprefixer()],
       },
     },
   },
