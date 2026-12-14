@@ -39,7 +39,7 @@ import { getAsset } from '~/utils/permalinks';
 </style>
 
 <script>
-  import { searchPosts, type SearchEntry } from '~/utils/search';
+  import { searchExcerpt, searchPosts, searchTerms, type SearchEntry } from '~/utils/search';
 
   const dialog = document.querySelector<HTMLDialogElement>('#article-search')!;
   const input = dialog.querySelector('input')!;
@@ -53,6 +53,18 @@ import { getAsset } from '~/utils/permalinks';
   function render() {
     if (!entries) return;
     const results = searchPosts(entries, input.value, topic.value, year.value);
+    const terms = searchTerms(input.value).sort((a, b) => b.length - a.length);
+    const pattern = terms.length ? new RegExp(`(${terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi') : null;
+    function highlight(text: string) {
+      if (!pattern) return [text];
+      return text.split(pattern).map((part, i) => {
+        if (i % 2 === 0) return part;
+        const mark = document.createElement('mark');
+        mark.className = 'rounded bg-amber-200 text-slate-900';
+        mark.textContent = part;
+        return mark;
+      });
+    }
     status.textContent = results.length ? `${results.length} article${results.length === 1 ? '' : 's'}` : 'No matching articles.';
     list.replaceChildren(...results.map((entry) => {
       const row = document.createElement('li');
@@ -62,7 +74,14 @@ import { getAsset } from '~/utils/permalinks';
       const meta = document.createElement('span');
       meta.className = 'block text-xs mb-1 text-blue-700 dark:text-blue-300';
       meta.textContent = entry.year;
-      link.append(meta, entry.title);
+      link.append(meta, ...highlight(entry.title));
+      const excerpt = searchExcerpt(entry.text, input.value);
+      if (excerpt) {
+        const snippet = document.createElement('span');
+        snippet.className = 'block mt-1 text-sm font-normal text-slate-600 dark:text-slate-300 break-words';
+        snippet.append(...highlight(excerpt));
+        link.append(snippet);
+      }
       row.append(link);
       return row;
     }));

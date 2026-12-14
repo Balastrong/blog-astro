@@ -19,23 +19,8 @@ export const headerData = {
     },
     {
       text: 'Open Source',
-      links: [
-        {
-          text: 'Contributions',
-          icon: 'tabler:git-pull-request',
-          href: getPermalink('/contributions'),
-        },
-        {
-          text: 'My Projects',
-          icon: 'tabler:code',
-          href: getPermalink('/projects'),
-        },
-        {
-          text: 'Community Projects',
-          icon: 'tabler:users',
-          href: getPermalink('/community-projects'),
-        },
-      ],
+      icon: 'tabler:brand-github',
+      href: getPermalink('/projects'),
     },
     {
       text: 'TanStack',
@@ -52,10 +37,7 @@ export const headerData = {
 };
 
 export const footerData = {
-  links: [
-    ...headerData.links.flatMap((link) => link.links ?? (link.href ? [{ text: link.text, href: link.href }] : [])),
-    ...headerData.actions,
-  ],
+  links: [...headerData.links, ...headerData.actions],
   socialLinks: [
     { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: youTubeChannelUrlSubscribe },
     { ariaLabel: 'Bluesky', icon: 'tabler:brand-bluesky', href: blueskyUrl },

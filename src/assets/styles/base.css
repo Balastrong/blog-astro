@@ -24,6 +24,19 @@
 }
 
 @layer components {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .panel:has(a), .btn {
+      transition-property: color, background-color, border-color, translate, box-shadow;
+    }
+    .panel:has(a):hover {
+      translate: 0 -2px;
+      @apply shadow-md;
+    }
+    .btn:active {
+      translate: 0 1px;
+    }
+  }
+
   .page-intro {
     @apply mx-auto max-w-3xl text-center pt-12 pb-8 md:pt-16 md:pb-12;
   }
@@ -54,9 +67,37 @@
     @apply w-10 h-10 p-2 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300;
   }
 
-  .panel {
-    @apply rounded-2xl bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-700 transition-colors hover:border-blue-400 dark:hover:border-blue-400;
+  .panel, .jump-link {
+    @apply rounded-2xl bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-700 motion-safe:transition-colors hover:border-blue-400 dark:hover:border-blue-400;
     background-image: linear-gradient(125deg, rgb(59 130 246 / 0.06), transparent 50%);
+  }
+
+  .jump-link {
+    @apply flex items-center gap-2 p-3 text-sm font-semibold dark:text-white focus-visible:border-blue-400 dark:focus-visible:border-blue-400;
+  }
+
+  .jump-count {
+    @apply ml-auto tabular-nums font-medium text-slate-600 dark:text-slate-400;
+  }
+
+  .action-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300 underline-offset-4 hover:underline focus-visible:underline;
+  }
+
+  .action-link svg {
+    @apply shrink-0;
+  }
+
+  .icon-button {
+    @apply inline-flex items-center p-2.5 rounded-lg text-muted dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 motion-safe:transition-colors;
+  }
+
+  .title-link, .preview + h3 a {
+    @apply motion-safe:transition-colors hover:text-blue-700 dark:hover:text-blue-300 focus-visible:text-blue-700 dark:focus-visible:text-blue-300;
+  }
+
+  :where(a, button, summary):focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-blue-600 dark:outline-blue-300;
   }
 
   .preview {
@@ -73,10 +114,6 @@
 
   .preview + h3 {
     @apply tracking-tight text-balance dark:text-slate-50;
-  }
-
-  .preview + h3 a {
-    @apply hover:text-blue-700 dark:hover:text-blue-300 transition-colors;
   }
 
   .article-title {

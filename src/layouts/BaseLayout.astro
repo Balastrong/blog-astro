@@ -23,13 +23,26 @@ const { textDirection } = SITE;
     <MetaTags {...meta} />
     <script is:inline define:vars={{ defaultTheme: SITE.defaultTheme }}>
       document.documentElement.classList.add('js');
-      const theme = defaultTheme.endsWith(':only')
-        ? defaultTheme.replace(':only', '')
-        : localStorage.getItem('theme') || defaultTheme;
-      document.documentElement.classList.toggle(
-        'dark',
-        theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      );
+      const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme() {
+        const theme = defaultTheme.endsWith(':only')
+          ? defaultTheme.replace(':only', '')
+          : localStorage.getItem('theme') || defaultTheme;
+        document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && darkMode.matches));
+        document.querySelectorAll('[data-theme-select]').forEach((select) => select.value = theme);
+      }
+      applyTheme();
+      darkMode.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', applyTheme);
+      document.addEventListener('change', (event) => {
+        if (!event.target.matches('[data-theme-select]')) return;
+        localStorage.setItem('theme', event.target.value);
+        applyTheme();
+      });
+      window.addEventListener('pageshow', applyTheme);
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'theme') applyTheme();
+      });
     </script>
     <!-- 
     ADSENSE temporarily disabled 

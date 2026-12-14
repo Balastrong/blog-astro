@@ -115,7 +115,7 @@ const contentsLabel = { en: 'On this page', it: 'In questa pagina', es: 'En esta
             <h2 class="text-sm font-bold mb-3 dark:text-white">{contentsLabel}</h2>
             <ol class="space-y-2 text-sm leading-snug text-slate-600 dark:text-slate-400">
               {sections.map(({ slug, text }) => (
-                <li><a href={`#${slug}`} class="hover:text-blue-700 dark:hover:text-blue-300">{text}</a></li>
+                <li><a href={`#${slug}`} class="title-link">{text}</a></li>
               ))}
             </ol>
           </nav>

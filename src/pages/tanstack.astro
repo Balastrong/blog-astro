@@ -77,13 +77,13 @@ const videoCount = tanStackTutorials.flatMap(({ chapters }) => chapters).filter(
           tanStackTutorials.map((tutorial) => (
             <a
               href={`#${tutorial.key}`}
-              class="panel flex items-center gap-2 px-3 py-3 text-sm font-semibold dark:text-white"
+              class="jump-link"
               title={`Jump to ${tutorial.title}`}
               data-analytics={`tanstack-jump-${tutorial.key}`}
             >
               <span class={`w-2 h-2 shrink-0 rounded-full bg-${tutorial.mainColor}`}></span>
               {tutorial.title.replace('TanStack ', '')}
-              <span class="ml-auto tabular-nums text-slate-600 dark:text-slate-400">
+              <span class="jump-count">
                 {tutorial.chapters.filter(({ video }) => video).length}<span class="sr-only"> videos</span>
               </span>
             </a>
@@ -91,7 +91,7 @@ const videoCount = tanStackTutorials.flatMap(({ chapters }) => chapters).filter(
         }
         </div>
         <a href="https://tanstack.com/" target="_blank" data-analytics="tanstack-official-docs"
-          class="inline-block mt-4 text-sm text-blue-700 dark:text-blue-300 hover:underline">
+          class="action-link mt-4">
           Official TanStack docs
         </a>
       </nav>

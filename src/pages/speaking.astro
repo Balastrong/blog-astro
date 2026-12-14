@@ -85,9 +85,9 @@ const modeIcons = {
         <p class="mt-6 max-w-md text-lg leading-relaxed text-muted dark:text-slate-300">{meta.description}</p>
         <nav aria-label="Speaking sessions by year" class="flex flex-wrap gap-2 mt-6">
           {years.map((year) => (
-            <a href={`#year-${year}`} class="btn gap-1.5 px-3 py-2 text-sm">
+            <a href={`#year-${year}`} class="jump-link">
               {year}
-              <span class="text-blue-700 dark:text-blue-300">({sessionsByYear[year].length})</span>
+              <span class="jump-count">{sessionsByYear[year].length}<span class="sr-only"> events</span></span>
             </a>
           ))}
         </nav>
@@ -144,14 +144,14 @@ const modeIcons = {
                 </h3>
                 <p class="mt-1 text-muted dark:text-slate-300">{session.event}</p>
                 {(session.recording || session.eventUrl) && (
-                  <div class="flex flex-wrap gap-4 mt-3 text-sm font-semibold text-blue-700 dark:text-blue-300">
+                  <div class="flex flex-wrap gap-4 mt-3">
                     {session.recording && (
-                      <a href={session.recording} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:underline">
+                      <a href={session.recording} target="_blank" rel="noopener" class="action-link">
                         <Icon name="tabler:player-play" class="w-4 h-4" /> Watch recording
                       </a>
                     )}
                     {session.eventUrl && (
-                      <a href={session.eventUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:underline">
+                      <a href={session.eventUrl} target="_blank" rel="noopener" class="action-link">
                         Event <Icon name="tabler:arrow-up-right" class="w-4 h-4" />
                       </a>
                     )}

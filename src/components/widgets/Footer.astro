@@ -26,7 +26,7 @@ const { links, socialLinks = [], theme = 'light' } = Astro.props;
   <div class="relative max-w-6xl mx-auto px-5 sm:px-8 dark:text-slate-300">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6 py-10">
       <div class="text-center md:text-left">
-        <a href={getHomePermalink()} class="text-lg font-bold tracking-tight hover:text-blue-700 dark:hover:text-blue-300">
+        <a href={getHomePermalink()} class="title-link text-lg font-bold tracking-tight">
           {SITE.name}
         </a>
       {
@@ -35,7 +35,7 @@ const { links, socialLinks = [], theme = 'light' } = Astro.props;
             {socialLinks.map(({ ariaLabel, href, text, icon }) => (
               <li>
                 <a
-                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+                  class="icon-button"
                   aria-label={ariaLabel}
                   href={href}
                   target="_blank"
@@ -53,7 +53,7 @@ const { links, socialLinks = [], theme = 'light' } = Astro.props;
       }
       </div>
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 justify-center md:justify-end max-w-md text-sm font-medium">
-        {links.map(({ text, href }) => <a href={href} class="hover:text-blue-700 dark:hover:text-blue-300">{text}</a>)}
+        {links.map(({ text, href }) => <a href={href} class="title-link">{text}</a>)}
       </nav>
     </div>
   </div>

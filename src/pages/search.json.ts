@@ -9,7 +9,7 @@ export async function GET() {
     url: getPermalink(permalink, 'post'),
     tags: tags ?? [],
     year: String(publishDate.getUTCFullYear()),
-    text: `${description ?? ''} ${searchText}`.toLowerCase(),
+    text: `${description ?? ''} ${searchText}`.trim(),
   }));
   return Response.json(entries);
 }

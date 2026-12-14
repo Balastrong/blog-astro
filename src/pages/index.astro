@@ -104,17 +104,17 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
           Find your next conference with <a href="https://github.com/Balastrong/confhub">ConfHub</a> or browse
           <a href="https://github.com/Balastrong/awesome-tanstack-start">Awesome TanStack Start</a>.
         </p>
-        <a href={getPermalink('/projects')}>All my projects <Icon name="tabler:arrow-right" /></a>
+        <a class="action-link mt-auto" href={getPermalink('/projects')}>All my projects <Icon name="tabler:arrow-right" /></a>
       </div>
       <div class="highlight">
         <h2><Icon name="tabler:microphone" /> Speaking</h2>
         <p>My talks cover type safety at jsday, full-stack React at ElevateDev and more.</p>
-        <a href={getPermalink('/speaking')}>Talks & interviews ({speakingSessions.length}) <Icon name="tabler:arrow-right" /></a>
+        <a class="action-link mt-auto" href={getPermalink('/speaking')}>Talks & interviews ({speakingSessions.length}) <Icon name="tabler:arrow-right" /></a>
       </div>
       <div class="highlight">
         <h2><Icon name="tabler:school" /> Learn TanStack</h2>
         <p>Build a React app step by step with {tanStackTutorials.length} free video series, code examples and articles.</p>
-        <a href={getPermalink('/tanstack')}>Explore the tutorials <Icon name="tabler:arrow-right" /></a>
+        <a class="action-link mt-auto" href={getPermalink('/tanstack')}>Explore the tutorials <Icon name="tabler:arrow-right" /></a>
       </div>
     </div>
   </section>
@@ -126,8 +126,8 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
         {videos.map((video, index) => <VideoItem video={video} featured={index === 0} />)}
       </div>
       <div class="mt-5 flex gap-6">
-        <a class="more" href={youTubeChannelUrl + '/videos'}>All videos <Icon name="tabler:arrow-up-right" /></a>
-        <a class="more" href={youTubeChannelUrl + '/shorts'}>Shorts <Icon name="tabler:arrow-up-right" /></a>
+        <a class="action-link" href={youTubeChannelUrl + '/videos'}>All videos <Icon name="tabler:arrow-up-right" /></a>
+        <a class="action-link" href={youTubeChannelUrl + '/shorts'}>Shorts <Icon name="tabler:arrow-up-right" /></a>
       </div>
     </section>
     <section>
@@ -136,7 +136,7 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
         {latestPosts.map((post, index) => (
           <li class:list={['py-5 first:pt-0', index >= 3 && 'hidden lg:block']}>
             <h3 class="text-lg font-bold tracking-tight leading-snug dark:text-white" transition:name={getTransitionName(post, 'title')}>
-              <a href={getPermalink(post.permalink, 'post')} class="hover:text-blue-700 dark:hover:text-blue-300">{post.title}</a>
+              <a href={getPermalink(post.permalink, 'post')} class="title-link">{post.title}</a>
             </h3>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
               <time datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time>
@@ -145,7 +145,7 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
           </li>
         ))}
       </ul>
-      <a class="more" href={getBlogPermalink()}>All articles <Icon name="tabler:arrow-right" /></a>
+      <a class="action-link" href={getBlogPermalink()}>All articles <Icon name="tabler:arrow-right" /></a>
     </section>
   </div>
 </Layout>
@@ -171,8 +171,4 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
     @apply font-semibold underline underline-offset-2 decoration-slate-400 hover:decoration-current;
   }
 
-  .highlight > a,
-  .more {
-    @apply mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline underline-offset-4;
-  }
 </style>

@@ -1,12 +1,12 @@
 ---
-import Layout from '~/layouts/BaseLayout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
+import { getBlogPermalink, getHomePermalink, getPermalink } from '~/utils/permalinks';
 
 const title = `Error 404`;
 ---
 
 <Layout meta={{ title }}>
-  <section class="flex items-center min-h-screen p-4 bg-gradient-to-b from-blue-50 dark:from-blue-950/60">
+  <section class="flex items-center min-h-[65vh] p-4">
     <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
       <div class="max-w-md text-center">
         <h1 class="mb-8 font-bold text-8xl sm:text-9xl">
@@ -15,9 +15,15 @@ const title = `Error 404`;
         </h1>
         <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
         <p class="mt-4 mb-8 text-lg text-muted dark:text-slate-400">
-          You can find more articles and projects on the homepage.
+          Looking for an article? Try searching by title, topic or a phrase you remember.
         </p>
-        <a href={getHomePermalink()} class="btn btn-primary">Back to homepage</a>
+        <button data-search aria-haspopup="dialog" class="btn btn-primary">Search articles</button>
+        <nav aria-label="Suggested pages" class="mt-6 flex flex-wrap justify-center gap-5 text-blue-700 dark:text-blue-300 font-semibold">
+          <a href={getHomePermalink()} class="hover:underline">Home</a>
+          <a href={getBlogPermalink()} class="hover:underline">Blog</a>
+          <a href={getPermalink('/projects')} class="hover:underline">Open source</a>
+          <a href={getPermalink('/tanstack')} class="hover:underline">TanStack</a>
+        </nav>
       </div>
     </div>
   </section>

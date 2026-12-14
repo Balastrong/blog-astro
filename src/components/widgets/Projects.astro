@@ -5,18 +5,14 @@ import { getRepoData } from '~/libs/github';
 import { type GitHubRepo } from '~/types';
 
 export type Props = {
-  title?: string;
-  subtitle?: string;
-  highlight?: string;
+  id: string;
+  title: string;
+  icon: string;
   repositories: GitHubRepo[];
 };
 
-const {
-  title = await Astro.slots.render('title'),
-  subtitle = await Astro.slots.render('subtitle'),
-  highlight,
-  repositories = [],
-} = Astro.props;
+const { id, title, icon, repositories } = Astro.props;
+const featured = (name: string) => id === 'projects' && ['awesome-tanstack-start', 'confhub'].includes(name);
 
 const promises = repositories.map(({ owner, repo }) => getRepoData(owner, repo));
 
@@ -26,7 +22,11 @@ const items = (await Promise.allSettled(promises))
     console.warn('Skipping GitHub project:', res.reason);
     return [];
   })
-  .sort((a, b) => b.repoData.stargazers_count - a.repoData.stargazers_count);
+  .sort(
+    (a, b) =>
+      Number(featured(b.repoData.name)) - Number(featured(a.repoData.name)) ||
+      b.repoData.stargazers_count - a.repoData.stargazers_count
+  );
 ---
 
 <Schema
@@ -34,7 +34,6 @@ const items = (await Promise.allSettled(promises))
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: title,
-    description: subtitle,
     itemListElement: items.map(({ repoData }, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -61,78 +60,81 @@ const items = (await Promise.allSettled(promises))
   }}
 />
 
-<section class="relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-    <div>
-      {
-        (title || subtitle || highlight) && (
-          <header class="page-intro">
-            {highlight && <p class="eyebrow" set:html={highlight} />}
-            {title && <h1 set:html={title} />}
-            {subtitle && <p set:html={subtitle} />}
-          </header>
-        )
-      }
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 dark:text-white">
-        {
-          items.map(
-            ({
-              repoData: {
-                name,
-                owner: { login, avatar_url, type },
-                description,
-                language,
-                stargazers_count,
-                html_url,
-              },
-              pullRequestCount,
-            }) => (
-              <div class="panel flex flex-col p-5 sm:p-6 [overflow-wrap:anywhere]">
-                <div class="flex items-center gap-2">
-                  <img
-                    src={`${avatar_url}${avatar_url.includes('?') ? '&' : '?'}s=64`}
-                    width="32"
-                    height="32"
-                    loading="lazy"
-                    decoding="async"
-                    alt={login}
-                    class={`w-8 h-8 ${type === 'Organization' ? 'rounded-lg' : 'rounded-full'}`}
-                  />
-                  <span class="text-sm text-slate-600 dark:text-slate-400">{login}</span>
-                  <div class="flex shrink-0 gap-1 ml-auto items-center text-sm tabular-nums">
-                    {stargazers_count?.toLocaleString()}
-                    <Icon name="tabler:star" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  </div>
-                </div>
-                <h2 class="mt-4 text-xl font-bold tracking-tight">
-                  <a href={html_url} class="hover:text-blue-700 dark:hover:text-blue-300" target="_blank" rel="noopener noreferrer" data-analytics={'project-repo-' + name}>
-                    {name} <Icon name="tabler:arrow-up-right" class="inline w-4 h-4 text-blue-600 dark:text-blue-300" />
-                  </a>
-                </h2>
-                {description && <p class="text-muted dark:text-gray-400 mt-2" set:html={description} />}
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-auto text-sm">
-                  {language && (
-                    <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                      <Icon name="tabler:code" class="w-4 h-4 text-blue-600 dark:text-blue-300" />
-                      {language}
-                    </span>
-                  )}
-                  {pullRequestCount && pullRequestCount > 0 ? (
-                    <a
-                      href={`${html_url}/pulls?q=is%3Apr+is%3Aclosed+author%3ABalastrong`}
-                      class="font-semibold text-primary dark:text-blue-200 hover:underline"
-                      target="_blank"
-                      data-analytics={'project-prs-' + name}
-                    >
-                      {pullRequestCount} Pull {pullRequestCount === 1 ? 'Request' : 'Requests'}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            )
-          )
-        }
-      </div>
-    </div>
+<section id={id} class="scroll-mt-24 mb-12 last:mb-0">
+  <h2 class="section-title mb-5">
+    <Icon name={icon} class="section-icon" /> {title}
+  </h2>
+  {items.length < repositories.length && <p class="mb-4">Some GitHub projects are currently unavailable.</p>}
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-6 dark:text-white">
+    {items.map(
+      ({
+        repoData: {
+          name,
+          owner: { login, avatar_url, type },
+          description,
+          language,
+          stargazers_count,
+          html_url,
+        },
+        pullRequestCount,
+      }) => (
+        <div
+          class:list={[
+            'panel flex flex-col p-5 [overflow-wrap:anywhere]',
+            featured(name) ? 'lg:col-span-3 border-blue-300 dark:border-blue-800 sm:p-6' : 'lg:col-span-2',
+          ]}
+        >
+          <div class="flex items-center gap-2">
+            {featured(name) && (
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Featured</span>
+            )}
+            <img
+              src={`${avatar_url}${avatar_url.includes('?') ? '&' : '?'}s=64`}
+              width="32"
+              height="32"
+              loading="lazy"
+              decoding="async"
+              alt={login}
+              class={`w-8 h-8 ${type === 'Organization' ? 'rounded-lg' : 'rounded-full'}`}
+            />
+            <span class="text-sm text-slate-600 dark:text-slate-400">{login}</span>
+            <div class="flex shrink-0 gap-1 ml-auto items-center text-sm tabular-nums">
+              {stargazers_count?.toLocaleString()}
+              <Icon name="tabler:star" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            </div>
+          </div>
+          <h3 class="mt-4 text-xl font-bold tracking-tight">
+            <a
+              href={html_url}
+              class="title-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics={'project-repo-' + name}
+            >
+              {name} <Icon name="tabler:arrow-up-right" class="inline w-4 h-4 text-blue-600 dark:text-blue-300" />
+            </a>
+          </h3>
+          {description && <p class="text-muted dark:text-gray-400 mt-2">{description}</p>}
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-auto text-sm">
+            {language && (
+              <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                <Icon name="tabler:code" class="w-4 h-4 text-blue-600 dark:text-blue-300" />
+                {language}
+              </span>
+            )}
+            {pullRequestCount && pullRequestCount > 0 ? (
+              <a
+                href={`${html_url}/pulls?q=is%3Apr+author%3ABalastrong`}
+                class="action-link"
+                target="_blank"
+                data-analytics={'project-prs-' + name}
+              >
+                {pullRequestCount} Pull {pullRequestCount === 1 ? 'Request' : 'Requests'}
+              </a>
+            ) : null}
+          </div>
+        </div>
+      )
+    )}
   </div>
 </section>

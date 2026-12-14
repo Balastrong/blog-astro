@@ -16,6 +16,10 @@ export default defineConfig({
   base: SITE.basePathname,
 
   output: 'static',
+  redirects: {
+    '/contributions': '/projects/#contributions',
+    '/community-projects': '/projects/#community',
+  },
   prefetch: { prefetchAll: true },
   compressHTML: true,
 
@@ -28,6 +32,7 @@ export default defineConfig({
       filter: (url) => {
         const [section, page] = new URL(url).pathname.split('/').filter(Boolean);
 
+        if (section === 'contributions' || section === 'community-projects') return false;
         if (section === BLOG.tag.pathname) return !BLOG.tag.noindex;
         if (section === BLOG.series.pathname) return !BLOG.series.noindex;
         if (section === BLOG.list.pathname) return !BLOG.list.noindex && page === undefined;

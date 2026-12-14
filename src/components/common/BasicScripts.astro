@@ -2,7 +2,7 @@
 import { SITE } from '~/config.mjs';
 ---
 
-<script is:inline define:vars={{ defaultTheme: SITE.defaultTheme, collectAnalytics: SITE.collectAnalytics }}>
+<script is:inline define:vars={{ collectAnalytics: SITE.collectAnalytics }}>
   function attachEvent(selector, event, fn) {
     const matches = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
     if (matches && matches.length) {
@@ -15,14 +15,6 @@ import { SITE } from '~/config.mjs';
   function attachAllEvents() {
     let lastKnownScrollPosition = window.scrollY;
     let ticking = true;
-
-    attachEvent('[data-aw-toggle-color-scheme]', 'click', function () {
-      if (defaultTheme.endsWith(':only')) {
-        return;
-      }
-      document.documentElement.classList.toggle('dark');
-      localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    });
 
     attachEvent('[data-aw-social-share]', 'click', function (_, elem) {
       const network = elem.getAttribute('data-aw-social-share');

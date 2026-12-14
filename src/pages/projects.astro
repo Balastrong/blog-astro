@@ -1,18 +1,38 @@
 ---
 import ProjectsGrid from '~/components/widgets/Projects.astro';
-import { myProjects } from '~/data';
+import { communityProjects, myProjects, openSourceProjects } from '~/data';
 import Layout from '~/layouts/PageLayout.astro';
 
 const meta = {
-  title: 'My Open Source projects',
+  title: 'Open Source',
+  description:
+    'Projects I maintain, contributions to other open source tools and projects we build together in the DevLeonardo community.',
 };
+
+const groups = [
+  { id: 'projects', title: 'My projects', icon: 'tabler:code', repositories: myProjects },
+  { id: 'contributions', title: 'Contributions', icon: 'tabler:git-pull-request', repositories: openSourceProjects },
+  { id: 'community', title: 'Community projects', icon: 'tabler:users', repositories: communityProjects },
+];
 ---
 
 <Layout {meta}>
-  <ProjectsGrid
-    title="My Projects"
-    subtitle="Some of my favourite Open Source projects I own/maintain"
-    highlight="Open Source"
-    repositories={myProjects}
-  />
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 pb-14">
+    <header class="page-intro">
+      <h1>
+        Open <span class="ink">Source</span>
+      </h1>
+      <p>{meta.description}</p>
+    </header>
+    <nav aria-label="Project categories" class="flex flex-wrap justify-center gap-2 mb-10">
+      {groups.map(({ id, title, repositories }) => (
+        <a class="jump-link" href={`#${id}`}>
+          {title} <span class="jump-count">{repositories.length}<span class="sr-only"> repositories</span></span>
+        </a>
+      ))}
+    </nav>
+    {groups.map((group) => (
+      <ProjectsGrid {...group} />
+    ))}
+  </div>
 </Layout>

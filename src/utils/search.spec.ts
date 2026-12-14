@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { searchPosts } from './search';
+import { searchExcerpt, searchPosts } from './search';
 
 const entries = [
   { title: 'Routing', url: '/routing/', year: '2026', tags: ['react'], text: 'search parameters' },
@@ -15,4 +15,12 @@ test('combines terms across fields with exact tag and year filters', () => {
   expect(searchPosts(entries, 'routing parameters', 'react', '2026')).toEqual([entries[0]]);
   expect(searchPosts(entries, '', 'react', '2025')).toEqual([entries[1]]);
   expect(searchPosts(entries, 'parameters', 'react', '2025')).toEqual([]);
+});
+
+test('shows the matching phrase in context with original casing and literal punctuation', () => {
+  const text = `React ${'example '.repeat(40)}Build React + TypeScript ${'example '.repeat(40)}`;
+  expect(searchExcerpt(text, 'react +')).toMatch(/^….*Build React \+ TypeScript.*…$/);
+  expect(searchExcerpt(text, 'unrelated')).toBe('');
+  expect(searchExcerpt(text, ' ')).toBe('');
+  expect(searchPosts([{ ...entries[0], text }], 'typescript', '', '')).toHaveLength(1);
 });

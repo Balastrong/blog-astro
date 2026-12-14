@@ -17,12 +17,8 @@ type ActionLink = Link & {
   type?: string;
 };
 
-type MenuLink = Link & {
-  links?: Array<Link>;
-};
-
 export type Props = {
-  links?: Array<MenuLink>;
+  links?: Array<Link>;
   actions?: Array<ActionLink>;
   isSticky?: boolean;
   showToggleTheme?: boolean;
@@ -56,7 +52,7 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
         <Logo />
       </a>
       <div class="flex items-center md:hidden">
-        <button data-search aria-label="Search articles" aria-haspopup="dialog" class="p-2">
+        <button data-search aria-label="Search articles" aria-haspopup="dialog" class="icon-button">
           <Icon name="tabler:search" class="w-5 h-5" />
         </button>
         {showToggleTheme && <ToggleTheme />}
@@ -67,17 +63,12 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
         </button>
         <nav id="mobile-nav" popover="auto" aria-label="Main navigation"
           class="fixed inset-x-3 top-[4.75rem] bottom-auto mx-auto my-0 w-auto max-w-sm max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl p-2 border border-slate-200 dark:border-slate-700 shadow-xl bg-white text-slate-900 dark:bg-slate-900 dark:text-white md:hidden">
-          {links.slice().sort((a, b) => Number(!!a.links) - Number(!!b.links)).map((link) => (
-            <>
-              {link.links && <p class="px-3 pt-4 pb-1 text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400">{link.text}</p>}
-              {(link.links ?? [link]).map(({ text, href, icon }) => (
-                <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}
-                  class="flex items-center gap-3 rounded-xl px-3 py-3 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:aria-[current=page]:bg-blue-400/10 dark:aria-[current=page]:text-blue-300">
-                  {icon && <Icon name={icon} class="w-5 h-5 text-blue-700 dark:text-blue-300" />}
-                  {text}
-                </a>
-              ))}
-            </>
+          {links.map(({ text, href, icon }) => (
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}
+              class:list={[navItem, 'py-3 font-medium', Astro.url.pathname === href && activeItem]}>
+              {icon && <Icon name={icon} class="w-5 h-5 text-blue-700 dark:text-blue-300" />}
+              {text}
+            </a>
           ))}
           {actions.map(({ text, href }) => (
             <a class="btn btn-primary flex m-1 mt-3 gap-2" href={href} data-analytics="header-cta">
@@ -93,30 +84,8 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
     >
       <ul class="flex items-center gap-1 h-12 text-sm font-semibold whitespace-nowrap">
         {
-          links.map(({ text, href, icon, links: subLinks }) => (
+          links.map(({ text, href, icon }) => (
             <li>
-              {subLinks?.length ? (
-                <details class="group relative">
-                  <summary class:list={[navItem, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', subLinks.some(link => link.href === Astro.url.pathname) && activeItem]}>
-                    <Icon name="tabler:brand-github" class="hidden lg:block w-4 h-4" />
-                    {text}
-                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 group-open:rotate-180 motion-safe:transition-transform" />
-                  </summary>
-                  <div class="absolute left-1/2 -translate-x-1/2 pt-3 w-64">
-                    <ul class="p-2 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl bg-white dark:bg-slate-900">
-                      {subLinks.map(({ text, href, icon }) => (
-                        <li>
-                          <a class:list={[navItem, Astro.url.pathname === href && activeItem]}
-                            href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
-                            {icon && <Icon name={icon} class="w-5 h-5 text-blue-700 dark:text-blue-300" />}
-                            {text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
-              ) : (
                 <a
                   class:list={[navItem, Astro.url.pathname === href && activeItem]}
                   href={href}
@@ -125,7 +94,6 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
                   {icon && <Icon name={icon} class="hidden lg:block w-4 h-4" />}
                   {text}
                 </a>
-              )}
             </li>
           ))
         }
@@ -134,7 +102,7 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
     <div class:list={[{ 'ml-auto': position === 'left' }, 'md:self-center flex items-center md:mb-0']}>
       <div class="hidden items-center md:flex">
         <button data-search aria-label="Search articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"
-          title="Search articles (⌘ K / Ctrl K)" class="p-2.5 rounded-lg text-muted dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          title="Search articles (⌘ K / Ctrl K)" class="icon-button">
           <Icon name="tabler:search" class="w-5 h-5" />
         </button>
         {showToggleTheme && <ToggleTheme iconClass="w-5 h-5" />}
@@ -142,7 +110,7 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
         {
           showRssFeed && (
             <a
-              class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+              class="icon-button"
               aria-label="RSS Feed"
               href={getAsset('/rss.xml')}
             >
@@ -176,36 +144,6 @@ const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-
   </div>
 </header>
 <Search />
-
-<script>
-  for (const menu of document.querySelectorAll<HTMLDetailsElement>('#header details')) {
-    const summary = menu.querySelector('summary');
-    let openedByHover = false;
-    menu.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse' || menu.open) return;
-      openedByHover = true;
-      menu.open = true;
-    });
-    summary?.addEventListener('click', (event) => {
-      if (openedByHover && menu.open && event.detail > 0) event.preventDefault();
-      openedByHover = false;
-    });
-    menu.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && !menu.querySelector('a:focus')) menu.open = false;
-    });
-    document.addEventListener('click', (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-    });
-    menu.addEventListener('focusout', (event) => {
-      if (!(event.relatedTarget instanceof Node && menu.contains(event.relatedTarget))) menu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      if (menu.matches(':focus-within')) summary?.focus();
-      menu.open = false;
-    });
-  }
-</script>
 
 <style>
   button[popovertarget]:has(+ :popover-open) > :first-child,

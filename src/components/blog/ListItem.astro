@@ -73,7 +73,7 @@ const link = !BLOG?.post?.disabled ? getPermalink(post.permalink, 'post') : '';
       >
         {
           link ? (
-            <a class="hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href={link}>
+            <a class="title-link" href={link}>
               {post.title}
             </a>
           ) : (

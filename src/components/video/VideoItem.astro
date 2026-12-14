@@ -28,7 +28,7 @@ const videoTitle = video.title.replaceAll('&amp;', '&');
       height={featured ? 450 : 225}
       sizes={featured ? '(min-width: 1152px) 704px, (min-width: 1024px) 61vw, 95vw' : '(min-width: 1024px) 330px, (min-width: 640px) 45vw, 112px'}
       alt=""
-      class="w-full aspect-video object-cover"
+      class="w-full aspect-video object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
       loading="lazy"
       decoding="async"
     />

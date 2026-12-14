@@ -4,25 +4,34 @@ import { Icon } from 'astro-icon/components';
 import { SITE } from '~/config.mjs';
 
 export type Props = {
-  label?: string;
-  class?: string;
   iconClass?: string;
-  iconName?: string;
 };
 
-const {
-  label = 'Toggle between Dark and Light mode',
-  class:
-    className = 'text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center',
-  iconClass = 'w-6 h-6',
-  iconName = 'tabler:sun',
-} = Astro.props;
+const { iconClass = 'w-6 h-6' } = Astro.props;
 ---
 
-{
-  !(SITE?.defaultTheme && SITE.defaultTheme.endsWith(':only')) && (
-    <button type="button" class={className} aria-label={label} data-aw-toggle-color-scheme>
-      <Icon name={iconName} class={iconClass} />
-    </button>
-  )
-}
+{!(SITE?.defaultTheme && SITE.defaultTheme.endsWith(':only')) && (
+  <label class="icon-button relative focus-within:ring-2 ring-blue-500">
+    <select
+      aria-label="Color theme"
+      title="Color theme"
+      data-theme-select
+      class="absolute inset-0 w-full opacity-0 cursor-pointer"
+    >
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+    <Icon name="tabler:device-desktop" class={`system ${iconClass}`} />
+    <Icon name="tabler:sun" class={`light ${iconClass}`} />
+    <Icon name="tabler:moon" class={`night ${iconClass}`} />
+  </label>
+)}
+
+<style>
+  select:not(:has([value='system']:checked)) ~ :global(.system),
+  select:not(:has([value='light']:checked)) ~ :global(.light),
+  select:not(:has([value='dark']:checked)) ~ :global(.night) {
+    display: none;
+  }
+</style>
