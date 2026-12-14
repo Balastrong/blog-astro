@@ -38,6 +38,9 @@ const {
   showRssFeed = false,
   position = 'center',
 } = Astro.props;
+
+const navItem = 'flex items-center gap-2 rounded-xl px-2.5 lg:px-3 py-2.5 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+const activeItem = 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300';
 ---
 
 <header
@@ -85,37 +88,41 @@ const {
       </div>
     </div>
     <nav
-      class="items-center hidden md:flex dark:text-slate-200 mx-5"
+      class="items-center hidden md:flex text-slate-700 dark:text-slate-200 mx-2"
       aria-label="Main navigation"
     >
-      <ul class="flex items-center">
+      <ul class="flex items-center gap-1 h-12 text-sm font-semibold whitespace-nowrap">
         {
-          links.map(({ text, href, links: subLinks }) => (
-            <li class:list={[subLinks?.length ? 'dropdown' : '']}>
+          links.map(({ text, href, icon, links: subLinks }) => (
+            <li>
               {subLinks?.length ? (
-                <>
-                  <button class="font-medium w-full justify-center hover:text-blue-700 dark:hover:text-blue-300 px-3 py-3 flex items-center transition-colors">
-                    {text} <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 md:inline" />
-                  </button>
-                  <ul class="dropdown-menu rounded-xl md:absolute md:pl-0 md:hidden font-medium md:min-w-[200px] md:shadow-lg md:ring-1 md:ring-slate-500/20 bg-white dark:bg-dark">
-                    {subLinks.map(({ text: text2, href: href2 }) => (
-                      <li class="text-center text-lg md:text-base">
-                        <a
-                          class="first:rounded-t last:rounded-b py-2 px-5 hover:text-gray-900 dark:hover:text-white block whitespace-no-wrap border-b border-gray-200 dark:border-gray-700 last:border-0"
-                          href={href2}
-                        >
-                          {text2}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
+                <details class="group relative">
+                  <summary class:list={[navItem, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', subLinks.some(link => link.href === Astro.url.pathname) && activeItem]}>
+                    <Icon name="tabler:brand-github" class="hidden lg:block w-4 h-4" />
+                    {text}
+                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 group-open:rotate-180 motion-safe:transition-transform" />
+                  </summary>
+                  <div class="absolute left-1/2 -translate-x-1/2 pt-3 w-64">
+                    <ul class="p-2 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl bg-white dark:bg-slate-900">
+                      {subLinks.map(({ text, href, icon }) => (
+                        <li>
+                          <a class:list={[navItem, Astro.url.pathname === href && activeItem]}
+                            href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+                            {icon && <Icon name={icon} class="w-5 h-5 text-blue-700 dark:text-blue-300" />}
+                            {text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
               ) : (
                 <a
-                  class="font-medium hover:text-blue-700 dark:hover:text-blue-300 aria-[current=page]:text-blue-700 dark:aria-[current=page]:text-blue-300 px-3 py-3 flex items-center transition-colors"
+                  class:list={[navItem, Astro.url.pathname === href && activeItem]}
                   href={href}
                   aria-current={Astro.url.pathname === href ? 'page' : undefined}
                 >
+                  {icon && <Icon name={icon} class="hidden lg:block w-4 h-4" />}
                   {text}
                 </a>
               )}
@@ -145,16 +152,17 @@ const {
         }
         {
           actions?.length ? (
-            <span class="ml-4">
+            <span class="ml-2 pl-3 border-l border-slate-200 dark:border-slate-700">
               {actions.map(({ text, href, type }) => (
                 <a
                   class:list={[
-                    'btn ml-2 py-2.5 px-5.5 md:px-6 font-semibold shadow-none text-sm',
+                    'btn gap-2 py-2 px-4 font-semibold shadow-none text-sm',
                     { 'btn-ghost': type === 'ghost', 'btn-primary': type === 'primary' },
                   ]}
                   href={href}
                   data-analytics="header-cta"
                 >
+                  <Icon name="tabler:mail" class="w-4 h-4" />
                   <Fragment set:html={text} />
                 </a>
               ))}
@@ -168,6 +176,36 @@ const {
   </div>
 </header>
 <Search />
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('#header details')) {
+    const summary = menu.querySelector('summary');
+    let openedByHover = false;
+    menu.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || menu.open) return;
+      openedByHover = true;
+      menu.open = true;
+    });
+    summary?.addEventListener('click', (event) => {
+      if (openedByHover && menu.open && event.detail > 0) event.preventDefault();
+      openedByHover = false;
+    });
+    menu.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !menu.querySelector('a:focus')) menu.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node && menu.contains(event.relatedTarget))) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      if (menu.matches(':focus-within')) summary?.focus();
+      menu.open = false;
+    });
+  }
+</script>
 
 <style>
   button[popovertarget]:has(+ :popover-open) > :first-child,

@@ -167,11 +167,6 @@
   @apply bg-white/95 backdrop-blur-md dark:bg-slate-900/95;
 }
 
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
-  display: block;
-}
-
 [astro-icon].icon-light > * {
   stroke-width: 1.2;
 }
