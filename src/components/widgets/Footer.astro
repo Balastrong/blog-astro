@@ -1,5 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { SITE } from '~/config.mjs';
+import { getHomePermalink } from '~/utils/permalinks';
 
 type Link = {
   text?: string;
@@ -27,10 +29,13 @@ const { socialLinks = [], theme = 'light' } = Astro.props;
 <footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-800']}>
   <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300">
-    <div class="md:flex md:items-center md:justify-between py-6 md:py-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-3 py-8">
+      <a href={getHomePermalink()} class="font-semibold tracking-tight hover:text-blue-700 dark:hover:text-blue-300">
+        {SITE.name}
+      </a>
       {
         socialLinks?.length ? (
-          <ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0">
+          <ul class="flex flex-wrap justify-center">
             {socialLinks.map(({ ariaLabel, href, text, icon }) => (
               <li>
                 <a

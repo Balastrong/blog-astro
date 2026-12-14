@@ -9,10 +9,10 @@ export type Props = {
 const { posts } = Astro.props;
 ---
 
-<ul>
+<ul class="mt-4 mb-6 divide-y divide-slate-200 dark:divide-slate-800">
   {
     posts.map((post, index) => (
-      <li class="mb-12 md:mb-20">
+      <li class="py-7 first:pt-0">
         <Item post={post} priority={index === 0} />
       </li>
     ))

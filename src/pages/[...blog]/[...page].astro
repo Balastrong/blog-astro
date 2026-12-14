@@ -30,16 +30,14 @@ const meta = {
 ---
 
 <Layout {meta}>
-  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline
-      subtitle="This is where I write about things I like and things I do, mostly about Open Source, GitHub and Web Development."
-      transition:persist
-      transition:name="Headline"
-    >
-      Leonardo's Blog
-    </Headline>
-    <div class="mb-4">
-      <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+  <section class="px-5 sm:px-8 py-10 sm:py-12 mx-auto max-w-5xl">
+    <div class="flex flex-wrap items-center justify-between gap-x-6">
+      <Headline subtitle="Notes and tutorials on open source, GitHub and web development.">
+        Leonardo's <span class="ink">Blog</span>
+      </Headline>
+      <div class="max-w-full">
+        <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+      </div>
     </div>
     <div transition:animate="slide" transition:name="list">
       <BlogList posts={page.data} />

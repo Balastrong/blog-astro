@@ -25,10 +25,10 @@ const { post, image, url } = Astro.props;
 <section class="pt-8 sm:pt-12 mx-auto">
   <article>
     <header>
-      <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
+      <div class="max-w-3xl mx-auto mt-4 mb-4 px-4 sm:px-6 text-sm font-medium text-slate-600 dark:text-slate-400">
         <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-          <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate)}</time>
+          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 text-blue-600 dark:text-blue-300" />
+          <time datetime={post.publishDate.toISOString()}>{getFormattedDate(post.publishDate)}</time>
           {
             post.series && (
               <>
@@ -71,13 +71,13 @@ const { post, image, url } = Astro.props;
         </p>
       </div>
       <h1
-        class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading"
+        class="article-title"
         transition:name={getTransitionName(post, 'title')}
       >
         {post.title}
       </h1>
       <p
-        class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-justify"
+        class="article-summary"
         transition:name={getTransitionName(post, 'description')}
       >
         {post.description}
@@ -85,12 +85,12 @@ const { post, image, url } = Astro.props;
 
       {
         image ? (
-          <div transition:name={getTransitionName(post, 'image')} transition:persist>
+          <div class="max-w-3xl mx-auto px-4 sm:px-6" transition:name={getTransitionName(post, 'image')} transition:persist>
             <Picture
               {...(typeof image === 'string' ? { src: image, width: 900, height: 506 } : { src: image })}
-              class="max-w-full lg:max-w-6xl mx-auto mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
+              class="w-full mb-8 rounded-xl ring-1 ring-slate-500/15"
               widths={[400, 900]}
-              sizes="(max-width: 900px) 400px, 900px"
+              sizes="(max-width: 768px) calc(100vw - 2rem), 720px"
               alt={post.description || ''}
               width={900}
               height={506}

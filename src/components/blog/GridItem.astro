@@ -17,14 +17,13 @@ const image = await findImage(post);
 ---
 
 <article class="mb-6 transition">
-  <div class="relative bg-gray-400 dark:bg-slate-700 rounded-md shadow-lg mb-6">
+  <div class="preview">
     {
       image && (
         <div transition:name={getTransitionName(post, 'image')}>
           <a href={getPermalink(post.permalink, 'post')}>
             <Picture
               {...(typeof image === 'string' ? { src: image, width: 400, height: 224 } : { src: image })}
-              class="md:object-cover w-full md:w-auto rounded-md shadow-lg bg-gray-400 dark:bg-slate-700"
               widths={[400, 900]}
               width={400}
               height={224}
@@ -48,7 +47,6 @@ const image = await findImage(post);
       ) : (
         <a
           href={getPermalink(post.permalink, 'post')}
-          class="hover:text-primary dark:hover:text-blue-700  transition ease-in duration-200"
         >
           {post.title}
         </a>
@@ -56,7 +54,7 @@ const image = await findImage(post);
     }
   </h3>
   <PostTags tags={post.tags} />
-  <p class="text-muted dark:text-slate-400 text-lg" transition:name={getTransitionName(post, 'description')}>
+  <p class="mt-3 text-muted dark:text-slate-400 leading-relaxed" transition:name={getTransitionName(post, 'description')}>
     {post.excerpt || post.description}
   </p>
 </article>

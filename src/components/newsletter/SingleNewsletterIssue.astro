@@ -22,13 +22,13 @@ const { issue } = Astro.props;
         </p>
       </div>
       <h1
-        class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading"
+        class="article-title"
         transition:name={getTransitionName(issue, 'title')}
       >
         {issue.title}
       </h1>
       <p
-        class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-justify"
+        class="article-summary"
         transition:name={getTransitionName(issue, 'description')}
       >
         {issue.description}

@@ -332,4 +332,6 @@ export type SpeakingSession = {
   eventUrl?: string;
   recording?: string;
   image?: string;
+  cover?: string;
+  coverTitle?: string;
 };

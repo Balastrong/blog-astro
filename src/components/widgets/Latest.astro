@@ -1,9 +1,9 @@
 ---
-import classnames from 'classnames';
+import { Icon } from 'astro-icon/components';
 
 export type Props = {
-  title?: string;
-  titleSide?: 'left' | 'center' | 'right';
+  title: string;
+  icon: string;
   subtitleText?: string;
   subtitleLink?: string | URL;
   isLinkExternal?: boolean;
@@ -11,8 +11,8 @@ export type Props = {
 };
 
 const {
-  title = await Astro.slots.render('title'),
-  titleSide = 'left',
+  title,
+  icon,
   subtitleText = 'Read all posts',
   subtitleLink,
   isLinkExternal,
@@ -20,36 +20,22 @@ const {
 } = Astro.props;
 ---
 
-<section class="px-4 py-8 mx-auto max-w-7xl lg:py-12">
-  <div
-    class={classnames('flex flex-col lg:flex-row mb-8', {
-      'lg:justify-start': titleSide === 'left',
-      'lg:justify-center': titleSide === 'center',
-      'lg:justify-end': titleSide === 'right',
-    })}
-  >
-    <div
-      class={classnames('flex flex-col', {
-        'items-end': titleSide === 'right',
-        'items-center': titleSide === 'center',
-      })}
-    >
-      {
-        title && (
-          <h2
-            class="text-3xl font-bold tracking-tight sm:text-4xl sm:leading-none group font-heading mb-2"
-            set:html={title}
-          />
-        )
-      }
+<section class="px-5 sm:px-8 pb-10 mx-auto max-w-6xl lg:pb-14">
+  <div class="mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800 pt-7">
+      <h2 class="section-title">
+        <Icon name={icon} class="section-icon" aria-hidden="true" />
+        {title}
+      </h2>
       {
         subtitleText && subtitleLink && (
           <a
-            class="text-muted dark:text-slate-400 hover:text-primary transition ease-in duration-200 block mb-6 lg:mb-0 w-fit"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline underline-offset-4"
             href={subtitleLink}
             target={isLinkExternal ? '_blank' : '_self'}
           >
-            {subtitleText} »
+            {subtitleText}
+            <Icon name={isLinkExternal ? 'tabler:arrow-up-right' : 'tabler:arrow-right'} class="w-4 h-4" />
           </a>
         )
       }

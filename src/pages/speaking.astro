@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 import { Schema } from 'astro-seo-schema';
 import { speakingSessions } from '~/data';
@@ -6,78 +8,33 @@ import { SITE } from '~/config.mjs';
 import Layout from '~/layouts/PageLayout.astro';
 import type { MetaSEO } from '~/types';
 import speakingBanner from 'src/assets/images/banner-speaking.png';
-
-const pageDescription = 'You may have seen me talking about things I like on some occasions';
+import speaker from 'src/assets/images/speaking/speaker.webp';
+import audience from 'src/assets/images/speaking/audience.webp';
+import stage from 'src/assets/images/speaking/stage.webp';
 
 const meta: MetaSEO = {
   title: 'Public Speaking',
-  description: pageDescription,
+  description: 'Talks and interviews about open source, web development and AI, in English and Italian.',
   image: speakingBanner,
   author: 'Leonardo Montini',
 };
 
-const images = Object.entries(import.meta.glob('/src/assets/images/speaking/*', { eager: true })).reduce(
-  (acc, [path, image]) => {
-    const key = path.split('/').pop() ?? '';
-    const imageSrc = (image as { default: { src: string } })?.default?.src;
-    if (key && imageSrc) {
-      acc[key] = imageSrc;
-    }
-    return acc;
-  },
-  {} as Record<string, string>
-);
-
+const images = import.meta.glob<ImageMetadata>('/src/assets/images/speaking/*', { eager: true, import: 'default' });
 const sessionsByYear = speakingSessions
-  .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .toSorted((a, b) => b.date.localeCompare(a.date))
   .reduce((acc, session) => {
-    const year = new Date(session.date).getFullYear();
-    acc[year] = acc[year] || [];
-    acc[year].push(session);
+    const year = session.date.slice(0, 4);
+    (acc[year] ??= []).push(session);
     return acc;
   }, {} as Record<string, typeof speakingSessions>);
 
-const years = Object.keys(sessionsByYear).sort((a, b) => parseInt(b) - parseInt(a));
+const years = Object.keys(sessionsByYear).sort().reverse();
+const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-// Helper function to format date
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-};
-
-// Helper function to get session icon based on type
-const getSessionTypeIcon = (type: 'session' | 'interview') => {
-  return type === 'session' ? 'tabler:presentation' : 'tabler:messages';
-};
-
-// Helper function to get mode icon
-const getModeIcon = (mode: 'in-person' | 'remote' | 'hybrid') => {
-  switch (mode) {
-    case 'in-person':
-      return 'tabler:users';
-    case 'remote':
-      return 'tabler:device-laptop';
-    case 'hybrid':
-      return 'tabler:device-laptop-off';
-  }
-};
-
-// Helper to get color based on session type
-const getSessionColor = (type: 'session' | 'interview') => {
-  return type === 'session'
-    ? 'bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800'
-    : 'bg-purple-50 dark:bg-purple-950 border-purple-200 dark:border-purple-800';
-};
-
-// Helper to get animation class based on session type
-const getAnimationClass = (type: 'session' | 'interview') => {
-  const baseAnimation = 'transition-all ease-in-out duration-500 md:hover:scale-105 hover:shadow-lg';
-  return type === 'session'
-    ? `${baseAnimation} hover:shadow-blue-300/60 dark:hover:shadow-blue-700/40 group`
-    : `${baseAnimation} hover:shadow-purple-300/60 dark:hover:shadow-purple-700/40 group`;
+const modeIcons = {
+  'in-person': 'tabler:users',
+  remote: 'tabler:device-laptop',
+  hybrid: 'tabler:device-laptop-off',
 };
 ---
 
@@ -119,189 +76,116 @@ const getAnimationClass = (type: 'session' | 'interview') => {
 />
 
 <Layout {meta}>
-  <section class="relative">
-    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 mb-12 flex flex-col gap-4">
-      <div class="pt-6 sm:pt-4 lg:pt-8">
-        <div class="mb-6 md:mx-auto text-center max-w-3xl">
-          <p class="text-base text-primary dark:text-blue-200 font-semibold tracking-wide uppercase">Archive</p>
-          <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter mb-3 font-heading">
-            Public Speaking
-          </h1>
-          <p class="max-w-3xl mx-auto sm:text-center text-lg text-muted dark:text-slate-400">
-            {pageDescription}
-          </p>
-        </div>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 pb-14">
+    <header class="grid md:grid-cols-2 items-center gap-8 py-10 lg:py-16">
+      <div>
+        <h1 class="text-4xl lg:text-6xl font-bold tracking-tighter dark:text-white">
+          Public <span class="ink">Speaking</span>
+        </h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-muted dark:text-slate-300">{meta.description}</p>
+        <nav aria-label="Speaking sessions by year" class="flex flex-wrap gap-2 mt-6">
+          {years.map((year) => (
+            <a href={`#year-${year}`} class="btn gap-1.5 px-3 py-2 text-sm">
+              {year}
+              <span class="text-blue-700 dark:text-blue-300">({sessionsByYear[year].length})</span>
+            </a>
+          ))}
+        </nav>
       </div>
+      <div class="grid grid-cols-[1.6fr_1fr] grid-rows-2 aspect-[1.8] gap-2 sm:gap-3">
+        {[
+          { photo: speaker, alt: 'Leonardo Montini speaking with a headset microphone' },
+          { photo: audience, alt: 'A view of the conference room from the audience' },
+          { photo: stage, alt: 'Leonardo presenting a code example on stage' },
+        ].map(({ photo, alt }, index) => (
+          <img
+            src={photo.src}
+            width={photo.width}
+            height={photo.height}
+            alt={alt}
+            class:list={['w-full h-full object-cover rounded-2xl', index === 0 && 'row-span-2']}
+            loading="eager"
+            fetchpriority={index === 0 ? 'high' : undefined}
+          />
+        ))}
+      </div>
+    </header>
 
-      {
-        years.map((year) => (
-          <div class="mb-8 flex flex-col">
-            {/* Year header */}
-            <h2 class="text-4xl font-bold mb-8 text-center">{year}</h2>
-
-            <div class="relative min-h-[350px]">
-              {/* Timeline center line */}
-              <div class="absolute h-full w-0.5 bg-gray-200 dark:bg-gray-700 left-1/2 -translate-x-1/2 md:block hidden" />
-              {/* Mobile timeline line (left-aligned) */}
-              <div class="absolute h-full w-0.5 bg-gray-200 dark:bg-gray-700 left-0 md:hidden block" />
-
-              {sessionsByYear[year].map((session, index) => (
-                <div class={`relative md:w-1/2 flex md:odd:mt-0 md:even:mt-0 md:even:left-1/2 mb-4 md:mb-0`}>
-                  {/* Timeline dot */}
-                  <div
-                    class={`absolute w-4 h-4 rounded-full ${
-                      session.type === 'session' ? 'bg-blue-500 dark:bg-blue-400' : 'bg-purple-500 dark:bg-purple-400'
-                    } top-1/2 -translate-y-1/2 z-10 
-                    ${index % 2 === 0 ? 'md:right-0 md:translate-x-1/2' : 'md:left-0 md:-translate-x-1/2'} 
-                    -left-1.5 md:left-auto`}
-                  />
-
-                  {/* Timeline card */}
-                  <div
-                    class={`relative ${
-                      index % 2 === 0 ? 'md:ml-auto md:pr-8 md:text-right' : 'md:mr-auto md:pl-8 md:text-left'
-                    } ml-6 md:ml-0 pl-2 md:pl-0 w-full md:w-fit`}
-                  >
-                    {/* Connection lines */}
-                    {index % 2 === 0 ? (
-                      <div
-                        class={`absolute top-1/2 -left-4 md:left-auto md:right-0 w-8 h-0.5 ${
-                          session.type === 'session'
-                            ? 'bg-blue-500 dark:bg-blue-400'
-                            : 'bg-purple-500 dark:bg-purple-400'
-                        } -translate-y-1/2`}
-                      />
-                    ) : (
-                      <div
-                        class={`absolute top-1/2 -left-4 md:left-0 w-8 h-0.5 ${
-                          session.type === 'session'
-                            ? 'bg-blue-500 dark:bg-blue-400'
-                            : 'bg-purple-500 dark:bg-purple-400'
-                        } -translate-y-1/2`}
-                      />
-                    )}
-
-                    <div
-                      class={`p-4 rounded-lg border shadow-sm ${getSessionColor(session.type)} ${getAnimationClass(
-                        session.type
-                      )} relative overflow-hidden`}
-                    >
-                      {/* Background Image (if available) */}
-                      {session.image && (
-                        <div class="absolute inset-0 z-0 transition-opacity duration-300">
-                          <img
-                            src={images[session.image]}
-                            class="w-full h-full object-cover opacity-20 group-hover:opacity-35 transition-opacity duration-300"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                          <div class="absolute inset-0 bg-gradient-to-r from-white/50 to-white/50 dark:from-black/50 dark:to-black/50 group-hover:from-white/30 group-hover:to-white/30 dark:group-hover:from-black/30 dark:group-hover:to-black/30 transition-all duration-500" />
-                        </div>
-                      )}
-
-                      {/* Content */}
-                      <div class="relative">
-                        {/* Date */}
-                        <div
-                          class={`font-medium text-gray-500 dark:text-gray-400 mb-1 flex ${
-                            index % 2 === 0 ? 'md:flex-row-reverse' : 'flex-row'
-                          } items-center gap-1`}
-                        >
-                          {formatDate(session.date)} <span class="text-lg">{session.language}</span>
-                        </div>
-
-                        {/* Title */}
-                        <h3
-                          class={`font-bold text-lg md:text-xl mb-2 break-words ${
-                            index % 2 === 0 ? 'md:text-right' : 'md:text-left'
-                          }`}
-                        >
-                          {session.title}
-                        </h3>
-
-                        {/* Event */}
-                        <div
-                          class={`text-base text-gray-700 dark:text-gray-300 mb-3 break-words ${
-                            index % 2 === 0 ? 'md:text-right' : 'md:text-left'
-                          }`}
-                        >
-                          {session.event}
-                        </div>
-
-                        {/* Icons and Links */}
-                        <div
-                          class={`flex flex-col md:gap-8 md:${
-                            index % 2 === 0 ? 'flex-row-reverse' : 'flex-row'
-                          } md:items-center justify-between gap-3 text-gray-600 dark:text-gray-400`}
-                        >
-                          {/* Type and Mode */}
-                          <div
-                            class={`flex ${index % 2 === 0 ? 'md:flex-row-reverse' : 'flex-row'} items-center gap-3`}
-                          >
-                            <div class="flex items-center gap-1" title={`Type: ${session.type}`}>
-                              <Icon
-                                name={getSessionTypeIcon(session.type)}
-                                class={`w-4 h-4 ${
-                                  session.type === 'session'
-                                    ? 'text-blue-600 dark:text-blue-400'
-                                    : 'text-purple-600 dark:text-purple-400'
-                                }`}
-                              />
-                              <span
-                                class={`text-sm md:text-base capitalize font-semibold ${
-                                  session.type === 'session'
-                                    ? 'text-blue-700 dark:text-blue-300'
-                                    : 'text-purple-700 dark:text-purple-300'
-                                }`}
-                              >
-                                {session.type}
-                              </span>
-                            </div>
-                            <div class="flex items-center gap-1" title={`Mode: ${session.mode}`}>
-                              <Icon name={getModeIcon(session.mode)} class="w-4 h-4" />
-                              <span class="text-sm md:text-base capitalize">{session.mode}</span>
-                            </div>
-                          </div>
-
-                          {/* Links */}
-                          <div
-                            class={`flex ${index % 2 === 0 ? 'md:flex-row-reverse' : 'flex-row'} items-center gap-3`}
-                          >
-                            {session.recording && (
-                              <a
-                                href={session.recording}
-                                target="_blank"
-                                rel="noopener"
-                                class="text-primary dark:text-blue-400 hover:underline flex items-center gap-1"
-                                title="Watch recording"
-                              >
-                                <Icon name="tabler:player-play" class="w-4 h-4" />
-                                <span class="text-sm md:text-base">Recording</span>
-                              </a>
-                            )}
-                            {session.eventUrl && (
-                              <a
-                                href={session.eventUrl}
-                                target="_blank"
-                                rel="noopener"
-                                class="text-primary dark:text-blue-400 hover:underline flex items-center gap-1"
-                                title="Event page"
-                              >
-                                <Icon name="tabler:link" class="w-4 h-4" />
-                                <span class="text-sm md:text-base">Event</span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+    {years.map((year) => (
+      <section id={`year-${year}`} class="scroll-mt-24 border-t border-slate-200 dark:border-slate-700 md:grid md:grid-cols-[8rem_1fr] lg:grid-cols-[11rem_1fr]">
+        <h2 class="md:sticky md:top-24 self-start pt-6 text-3xl lg:text-4xl font-bold tracking-tighter text-blue-700 dark:text-blue-300">
+          {year}
+        </h2>
+        <ol class="divide-y divide-slate-200 dark:divide-slate-800 min-w-0">
+          {sessionsByYear[year].map((session) => (
+            <li class="flex items-center gap-4 sm:gap-6 py-6">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+                  <time datetime={session.date} class="font-semibold text-slate-900 dark:text-slate-200">
+                    {dateFormat.format(new Date(session.date))}
+                  </time>
+                  <span class:list={[
+                    'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold capitalize',
+                    session.type === 'session'
+                      ? 'bg-blue-50 text-blue-800 dark:bg-blue-400/10 dark:text-blue-200'
+                      : 'bg-purple-50 text-purple-800 dark:bg-purple-400/10 dark:text-purple-200',
+                  ]}>
+                    <Icon name={session.type === 'session' ? 'tabler:presentation' : 'tabler:messages'} class="w-4 h-4" />
+                    {session.type}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 capitalize">
+                    <Icon name={modeIcons[session.mode]} class="w-4 h-4" />
+                    {session.mode}
+                  </span>
+                  <span role="img" aria-label={session.language === '🇮🇹' ? 'Italian' : 'English'}>{session.language}</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+                <h3 class="mt-3 text-xl sm:text-2xl font-bold leading-tight tracking-tight text-balance dark:text-white">
+                  {session.title}
+                </h3>
+                <p class="mt-1 text-muted dark:text-slate-300">{session.event}</p>
+                {(session.recording || session.eventUrl) && (
+                  <div class="flex flex-wrap gap-4 mt-3 text-sm font-semibold text-blue-700 dark:text-blue-300">
+                    {session.recording && (
+                      <a href={session.recording} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:underline">
+                        <Icon name="tabler:player-play" class="w-4 h-4" /> Watch recording
+                      </a>
+                    )}
+                    {session.eventUrl && (
+                      <a href={session.eventUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:underline">
+                        Event <Icon name="tabler:arrow-up-right" class="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+              {session.image ? (
+                <Image
+                  src={images[`/src/assets/images/speaking/${session.image}`]}
+                  alt=""
+                  width={400}
+                  format="webp"
+                  class="hidden sm:block w-32 lg:w-48 aspect-[3/2] object-cover rounded-xl"
+                  loading="lazy"
+                />
+              ) : session.cover && (
+                <div class="relative hidden sm:block w-32 lg:w-48">
+                  <Image
+                    src={images[`/src/assets/images/speaking/${session.cover}`]}
+                    alt=""
+                    class="w-full h-auto rounded-xl"
+                    loading="lazy"
+                  />
+                  {session.coverTitle && (
+                    <span aria-hidden="true" class="absolute inset-0 flex items-center px-3 lg:px-5 text-sm lg:text-lg text-white font-bold leading-tight">
+                      {session.coverTitle}
+                    </span>
+                  )}
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
 </Layout>

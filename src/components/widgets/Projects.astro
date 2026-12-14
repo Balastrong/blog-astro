@@ -62,32 +62,18 @@ const items = (await Promise.allSettled(promises))
 />
 
 <section class="relative">
-  <div class="absolute inset-0 bg-blue-50 dark:bg-slate-800 pointer-events-none mb-32" aria-hidden="true"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 -mb-12">
-    <div class="py-4 pt-8 sm:py-6 lg:py-8 lg:pt-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <div>
       {
         (title || subtitle || highlight) && (
-          <div class="mb-8 md:mx-auto text-center max-w-3xl">
-            {highlight && (
-              <p
-                class="text-base text-primary dark:text-blue-200 font-semibold tracking-wide uppercase"
-                set:html={highlight}
-              />
-            )}
-            {title && (
-              <h1
-                class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading"
-                set:html={title}
-              />
-            )}
-
-            {subtitle && (
-              <p class="max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400" set:html={subtitle} />
-            )}
-          </div>
+          <header class="page-intro">
+            {highlight && <p class="eyebrow" set:html={highlight} />}
+            {title && <h1 set:html={title} />}
+            {subtitle && <p set:html={subtitle} />}
+          </header>
         )
       }
-      <div class={`grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 my-12 dark:text-white items-stretch`}>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 dark:text-white">
         {
           items.map(
             ({
@@ -95,40 +81,49 @@ const items = (await Promise.allSettled(promises))
                 name,
                 owner: { login, avatar_url, type },
                 description,
+                language,
                 stargazers_count,
                 html_url,
               },
               pullRequestCount,
             }) => (
-              <div class="relative flex flex-col p-6 bg-white dark:bg-slate-900 rounded-xl shadow-lg hover:shadow-md transition border border-transparent dark:border-slate-800">
-                <div class="flex items-start gap-2">
+              <div class="panel flex flex-col p-5 sm:p-6 [overflow-wrap:anywhere]">
+                <div class="flex items-center gap-2">
                   <img
                     src={avatar_url}
                     alt={login}
                     class={`w-8 h-8 ${type === 'Organization' ? 'rounded-lg' : 'rounded-full'}`}
                   />
-                  <a href={html_url} target="_blank" rel="noopener noreferrer" data-analytics={'project-repo-' + name}>
-                    <h2>
-                      <span class="text-x">{login}</span> / <span class="text-xl font-bold">{name}</span>
-                    </h2>
-                  </a>
-                  <div class="flex gap-2 ml-auto items-center">
+                  <span class="text-sm text-slate-600 dark:text-slate-400">{login}</span>
+                  <div class="flex shrink-0 gap-1 ml-auto items-center text-sm tabular-nums">
                     {stargazers_count?.toLocaleString()}
-                    <Icon name="tabler:star" class="w-5 h-5" />
+                    <Icon name="tabler:star" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   </div>
                 </div>
-                {description && <p class="text-muted dark:text-gray-400 mt-4" set:html={description} />}
-
-                {pullRequestCount && pullRequestCount > 0 ? (
-                  <a
-                    href={`${html_url}/pulls?q=is%3Apr+is%3Aclosed+author%3ABalastrong`}
-                    class="pt-4 mt-auto text-sm font-semibold text-primary dark:text-blue-200 hover:underline"
-                    target="_blank"
-                    data-analytics={'project-prs-' + name}
-                  >
-                    {pullRequestCount} Pull Requests
+                <h2 class="mt-4 text-xl font-bold tracking-tight">
+                  <a href={html_url} class="hover:text-blue-700 dark:hover:text-blue-300" target="_blank" rel="noopener noreferrer" data-analytics={'project-repo-' + name}>
+                    {name} <Icon name="tabler:arrow-up-right" class="inline w-4 h-4 text-blue-600 dark:text-blue-300" />
                   </a>
-                ) : null}
+                </h2>
+                {description && <p class="text-muted dark:text-gray-400 mt-2" set:html={description} />}
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-auto text-sm">
+                  {language && (
+                    <span class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                      <Icon name="tabler:code" class="w-4 h-4 text-blue-600 dark:text-blue-300" />
+                      {language}
+                    </span>
+                  )}
+                  {pullRequestCount && pullRequestCount > 0 ? (
+                    <a
+                      href={`${html_url}/pulls?q=is%3Apr+is%3Aclosed+author%3ABalastrong`}
+                      class="font-semibold text-primary dark:text-blue-200 hover:underline"
+                      target="_blank"
+                      data-analytics={'project-prs-' + name}
+                    >
+                      {pullRequestCount} Pull {pullRequestCount === 1 ? 'Request' : 'Requests'}
+                    </a>
+                  ) : null}
+                </div>
               </div>
             )
           )

@@ -75,14 +75,14 @@ const { shortVideos, longVideos } = await getVideos();
       icon: 'tabler:send',
     }}
     callToAction2={{
-      text: 'Join me on YouTube',
+      text: 'YouTube',
       href: youTubeChannelUrlSubscribe,
       icon: 'tabler:brand-youtube',
       isExternal: true,
     }}
   >
     <Fragment slot="title">
-      Hello! <span class="text-primary dark:text-white highlight">Leonardo</span> here :)
+      Hi, I'm <span class="ink">Leonardo</span>
     </Fragment>
 
     <Fragment slot="subtitle">
@@ -96,10 +96,6 @@ const { shortVideos, longVideos } = await getVideos();
         href="https://mvp.microsoft.com/en-US/mvp/profile/51d820c5-949f-4961-aec5-09e34035cb24"
         target="_blank">Microsoft MVP 🔷</a
       > since 2024.
-      <br />
-      <span class="leading-[2] italic"
-        >"Learning <strong>Web Development</strong> through <strong>Open Source</strong>"</span
-      >
     </Fragment>
   </Hero>
 
@@ -108,7 +104,7 @@ const { shortVideos, longVideos } = await getVideos();
   </div>
   <Latest
     title="Latest videos"
-    titleSide="left"
+    icon="tabler:brand-youtube"
     subtitleText="Watch all my videos"
     subtitleLink={youTubeChannelUrl + '/videos'}
     isLinkExternal
@@ -120,7 +116,7 @@ const { shortVideos, longVideos } = await getVideos();
 
   <Latest
     title="Latest articles"
-    titleSide="center"
+    icon="tabler:file-text"
     subtitleLink={getBlogPermalink()}
     subtitleText={`Read all my articles (${postsCount})`}
   >
@@ -130,7 +126,7 @@ const { shortVideos, longVideos } = await getVideos();
   <div class="overflow-hidden">
     <Latest
       title="Latest shorts"
-      titleSide="right"
+      icon="tabler:player-play"
       subtitleText="Watch all my shorts"
       subtitleLink={youTubeChannelUrl + '/shorts'}
       isLinkExternal

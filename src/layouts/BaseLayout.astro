@@ -21,8 +21,15 @@ const { textDirection } = SITE;
 <html lang={lang} dir={textDirection} class="2xl:text-[20px]">
   <head>
     <MetaTags {...meta} />
-    <script>
+    <script is:inline define:vars={{ defaultTheme: SITE.defaultTheme }}>
       document.documentElement.classList.add('js');
+      const theme = defaultTheme.endsWith(':only')
+        ? defaultTheme.replace(':only', '')
+        : localStorage.getItem('theme') || defaultTheme;
+      document.documentElement.classList.toggle(
+        'dark',
+        theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      );
     </script>
     <!-- 
     ADSENSE temporarily disabled 

@@ -1,127 +1,38 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getImage, Picture } from 'astro:assets';
-import heroBanner from 'src/assets/images/hero-banner.png';
+import portrait from 'src/assets/images/hero-portrait.webp';
 
-type CallToAction = {
-  text: string;
-  href: string;
-  icon?: string;
-  isExternal?: boolean;
-};
-
-export type Props = {
-  title?: string;
-  subtitle?: string;
-  callToAction?: string | CallToAction;
-  callToAction2?: string | CallToAction;
-  image?: string | any; // TODO: find HTMLElementProps
-};
-
-const {
-  title = await Astro.slots.render('title'),
-  subtitle = await Astro.slots.render('subtitle'),
-  callToAction = await Astro.slots.render('callToAction'),
-  callToAction2 = await Astro.slots.render('callToAction2'),
-  image = await Astro.slots.render('image'),
-} = Astro.props;
-const background = await getImage({ src: heroBanner, format: 'webp' });
+type Action = { text: string; href: string; icon: string; isExternal?: boolean };
+type Props = { callToAction: Action; callToAction2: Action };
+const { callToAction, callToAction2 } = Astro.props;
 ---
 
-<section class="relative md:-mt-[95px]">
-  <div class="absolute inset-0 z-0 pointer-events-none opacity-25" aria-hidden="true">
-    <div class="absolute inset-0 bg-cover bg-left bg-no-repeat" style={`background-image: url('${background.src}')`}>
-    </div>
-    <div class="absolute top-1/2 inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-slate-900">
-    </div>
-  </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-8 md:py-12">
-      <div class="text-center max-w-screen-lg mx-auto">
-        {
-          title && (
-            <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-10 font-heading dark:text-gray-200"
-              set:html={title}
-            />
-          )
-        }
-        <div class="max-w-3xl mx-auto">
-          {subtitle && <p class="text-xl leading-relaxed text-muted dark:text-slate-300 mb-8" set:html={subtitle} />}
-          <div class="max-w-lg sm:max-w-2xl m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4">
-            {
-              callToAction && (
-                <div class="flex w-full sm:w-auto">
-                  {typeof callToAction === 'string' ? (
-                    <Fragment set:html={callToAction} />
-                  ) : (
-                    <a
-                      class="btn btn-primary sm:mb-0 w-full"
-                      href={callToAction?.href}
-                      target={callToAction.isExternal ? '_blank' : '_self'}
-                      rel="noopener"
-                      data-analytics="hero-cta"
-                    >
-                      {callToAction?.icon && (
-                        <>
-                          <Icon name={callToAction.icon} class="w-5 h-5 mr-2 -ml-1.5" />{' '}
-                        </>
-                      )}
-                      {callToAction?.text}
-                    </a>
-                  )}
-                </div>
-              )
-            }
-            {
-              callToAction2 && (
-                <div class="flex w-full sm:w-auto">
-                  {typeof callToAction2 === 'string' ? (
-                    <Fragment set:html={callToAction2} />
-                  ) : (
-                    <a
-                      class="btn w-full"
-                      href={callToAction2.href}
-                      target={callToAction2.isExternal ? '_blank' : '_self'}
-                      data-analytics="hero-cta-2"
-                    >
-                      {callToAction2?.icon && (
-                        <>
-                          <Icon name={callToAction2.icon} class="w-5 h-5 mr-2 -ml-1.5" />{' '}
-                        </>
-                      )}
-                      {callToAction2.text}
-                    </a>
-                  )}
-                </div>
-              )
-            }
-          </div>
-        </div>
-      </div>
-      <div>
-        {
-          image && (
-            <div class="relative m-auto max-w-5xl">
-              {typeof image === 'string' ? (
-                <Fragment set:html={image} />
-              ) : (
-                <Picture
-                  class="mx-auto rounded-md w-full"
-                  widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
-                  aspectRatio={1024 / 576}
-                  loading="eager"
-                  width={1024}
-                  height={576}
-                  {...image}
-                />
-              )}
-            </div>
-          )
-        }
-      </div>
+<section class="mx-auto max-w-6xl grid md:grid-cols-2 items-center gap-8 px-5 sm:px-8 py-10 lg:py-16">
+  <div>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter dark:text-white"><slot name="title" /></h1>
+    <p class="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-muted dark:text-slate-300"><slot name="subtitle" /></p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      {[callToAction, callToAction2].map(({ text, href, icon, isExternal }, index) => (
+        <a
+          class:list={['btn gap-2', index === 0 && 'btn-primary']}
+          href={href}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener' : undefined}
+          data-analytics={index === 0 ? 'hero-cta' : 'hero-cta-2'}
+        >
+          <Icon name={icon} class="w-5 h-5" />
+          {text}
+        </a>
+      ))}
     </div>
   </div>
+  <img
+    src={portrait.src}
+    width={portrait.width}
+    height={portrait.height}
+    alt="Leonardo Montini speaking at jsday 2026"
+    class="w-full rounded-3xl"
+    loading="eager"
+    fetchpriority="high"
+  />
 </section>

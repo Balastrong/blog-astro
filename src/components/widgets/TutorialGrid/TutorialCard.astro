@@ -1,95 +1,52 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { youTubeChannelUrlSubscribe } from '~/data';
-import { type TutorialChapter } from '~/types';
+import type { TutorialChapter } from '~/types';
 
 export type Props = {
   chapterNumber: number;
   chapter: TutorialChapter;
-  mainColor: string;
 };
 
-const { chapterNumber, chapter, mainColor } = Astro.props;
+const { chapterNumber, chapter } = Astro.props;
 ---
 
-<div
-  class:list={[
-    'bg-light dark:bg-dark rounded-lg shadow-xl overflow-hidden border border-t-[0.5rem] p-4 grid grid-rows-subgrid row-span-3 gap-2',
-    `border-${mainColor}`,
-    `dark:bg-gradient-to-tl from-${mainColor}/15 via-slate-900 via-40% to-${mainColor}/30`,
-  ]}
->
-  <h3 class="text-lg font-bold">
-    <span class:list={[`text-${mainColor}`]}>{chapterNumber}.</span>
-    {chapter.title}
-  </h3>
-  {
-    chapter.soon ? (
+<li class="grid grid-cols-[1.5rem_1fr] sm:grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-2 py-4">
+  <span class="text-sm tabular-nums text-slate-500 dark:text-slate-400">{String(chapterNumber).padStart(2, '0')}</span>
+  <h3 class="font-semibold tracking-tight dark:text-white">
+    {chapter.video ? (
       <a
-        href={youTubeChannelUrlSubscribe}
-        class:list={[
-          'block transition ease-in duration-200 border-none hover:bg-opacity-85 px-3 py-1.5 rounded text-sm w-full',
-          `bg-${mainColor}`,
-        ]}
+        href={chapter.video}
         target="_blank"
-        title={`Subscribe to my YouTube Channel for ${chapter.title}`}
-        data-analytics={'tanstack-subscribe-' + chapter.title}
+        title={`Watch video: ${chapter.title}`}
+        data-analytics={'tanstack-video-' + chapter.title}
+        class="group flex items-center gap-3 hover:text-blue-700 dark:hover:text-blue-300"
       >
-        <span class="text-white flex items-center justify-center gap-1 font-semibold">
-          <Icon name="tabler:bell-ringing" class="w-4 h-4" /> Coming Soon!
-        </span>
+        <Icon name="tabler:player-play" class="w-8 h-8 shrink-0 p-2 rounded-full text-blue-700 bg-blue-50 dark:bg-blue-400/10 dark:text-blue-300 group-hover:bg-blue-700 group-hover:text-white" />
+        {chapter.title}
       </a>
-    ) : (
-      <>
-        <div>
-          {chapter.video && (
-            <a
-              href={chapter.video}
-              class:list={[
-                'block transition ease-in duration-200 border-none hover:bg-opacity-85 px-3 py-1.5 rounded text-sm w-full',
-                `bg-${mainColor}`,
-              ]}
-              target="_blank"
-              title={`Watch Video for ${chapter.title}`}
-              data-analytics={'tanstack-video-' + chapter.title}
-            >
-              <span class="text-white flex items-center justify-center gap-1 font-semibold">
-                <Icon name="tabler:player-play" class="w-4 h-4" /> Watch Video
-              </span>
-            </a>
-          )}
-        </div>
-        <div class="flex justify-center gap-5">
-          {chapter.code && (
-            <a
-              href={chapter.code}
-              class:list={[
-                'text-sm transition ease-in duration-200 flex items-center gap-1 hover:opacity-85',
-                `text-${mainColor}`,
-              ]}
-              target="_blank"
-              data-analytics={'tanstack-code-' + chapter.title}
-              title={`View Code for ${chapter.title}`}
-            >
-              <Icon name="tabler:code" class="w-3 h-3" /> Code
-            </a>
-          )}
-          {chapter.article && (
-            <a
-              href={chapter.article}
-              class:list={[
-                'text-sm transition ease-in duration-200 flex items-center gap-1 hover:opacity-85',
-                `text-${mainColor}`,
-              ]}
-              target="_blank"
-              data-analytics={'tanstack-article-' + chapter.title}
-              title={`Read Article for ${chapter.title}`}
-            >
-              <Icon name="tabler:file-text" class="w-3 h-3" /> Article
-            </a>
-          )}
-        </div>
-      </>
-    )
-  }
-</div>
+    ) : chapter.title}
+  </h3>
+  {(chapter.soon || chapter.code || chapter.article) && (
+    <div class="col-start-2 sm:col-start-3 flex flex-wrap gap-4 text-sm text-blue-700 dark:text-blue-300">
+      {chapter.soon && (
+        <a href={youTubeChannelUrlSubscribe} target="_blank" class="inline-flex items-center gap-1 hover:underline"
+          title={`Subscribe to my YouTube channel for ${chapter.title}`} data-analytics={'tanstack-subscribe-' + chapter.title}>
+          <Icon name="tabler:bell-ringing" class="w-4 h-4" /> Coming soon
+        </a>
+      )}
+      {chapter.code && (
+        <a href={chapter.code} target="_blank" class="inline-flex items-center gap-1 hover:underline"
+          title={`View code for ${chapter.title}`} data-analytics={'tanstack-code-' + chapter.title}>
+          <Icon name="tabler:code" class="w-4 h-4" /> Code
+        </a>
+      )}
+      {chapter.article && (
+        <a href={chapter.article} target="_blank" class="inline-flex items-center gap-1 hover:underline"
+          title={`Read article for ${chapter.title}`} data-analytics={'tanstack-article-' + chapter.title}>
+          <Icon name="tabler:file-text" class="w-4 h-4" /> Article
+        </a>
+      )}
+    </div>
+  )}
+</li>

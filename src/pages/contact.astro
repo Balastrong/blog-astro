@@ -84,20 +84,15 @@ const services = [
 
 <Layout {meta}>
   <section class="relative">
-    <div class="absolute inset-0 bg-blue-50 dark:bg-slate-800 pointer-events-none mb-32" aria-hidden="true"></div>
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 mb-12 flex flex-col gap-4">
-      <div class="pt-8 sm:pt-6 lg:pt-12 mb-4 md:mb-8">
-        <div class="md:mx-auto text-center max-w-3xl">
-          <p class="text-base text-primary dark:text-blue-200 font-semibold tracking-wide uppercase">Contact</p>
-          <h1 class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading">
-            Let's <span class="text-primary dark:text-blue-200">Work Together</span>
-          </h1>
-          <p class="max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400">
+      <header class="page-intro">
+          <p class="eyebrow">Contact</p>
+          <h1>Let's Work <span class="ink">Together</span></h1>
+          <p>
             I help teams grow, share knowledge at events, and mentor developers. If any of the above resonates, I'd love
             to hear from you.
           </p>
-        </div>
-      </div>
+      </header>
 
       <!-- Services Section -->
       <div class="mb-12">
@@ -108,13 +103,13 @@ const services = [
                 href={linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
-                class="group relative p-[1px] rounded-2xl bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200 dark:from-slate-700 dark:via-slate-600 dark:to-slate-700 hover:from-primary hover:via-blue-400 hover:to-primary transition-all duration-300 hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1"
+                class="panel group"
               >
-                <div class="h-full p-6 rounded-2xl bg-white dark:bg-slate-900 flex items-start gap-6">
-                  <div class="flex-shrink-0 w-16 h-16 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/30 dark:to-primary/10 flex items-center justify-center group-hover:from-primary group-hover:to-blue-600 group-hover:scale-110 transition-all duration-300">
+                <div class="p-5 sm:p-7 flex flex-col sm:flex-row items-start gap-4">
+                  <div class="shrink-0 w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-400/10 flex items-center justify-center group-hover:bg-blue-700 transition-colors">
                     <Icon
                       name={service.icon}
-                      class="w-8 h-8 text-primary dark:text-blue-200 group-hover:text-white transition-colors duration-300"
+                      class="w-6 h-6 text-primary dark:text-blue-200 group-hover:text-white transition-colors"
                     />
                   </div>
                   <div class="flex-1">
@@ -134,7 +129,7 @@ const services = [
       </div>
 
       <!-- CTA Section -->
-      <div class="mb-20 relative">
+      <div class="rounded-3xl bg-gradient-to-br from-blue-50 to-slate-50 dark:from-blue-950/60 dark:to-slate-800/50 py-10 px-5">
         <div class="max-w-xl mx-auto text-center">
           <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">Let's talk on LinkedIn</h2>
           <p class="text-gray-600 dark:text-slate-400 mb-8">

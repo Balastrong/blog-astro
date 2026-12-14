@@ -3,6 +3,115 @@
 @tailwind utilities;
 
 @layer components {
+  .page-intro {
+    @apply mx-auto max-w-3xl text-center pt-12 pb-8 md:pt-16 md:pb-12;
+  }
+
+  .page-intro h1 {
+    @apply text-4xl sm:text-6xl font-bold tracking-tighter text-balance dark:text-white;
+  }
+
+  .page-intro p:last-child {
+    @apply mt-5 text-lg leading-relaxed text-balance text-slate-600 dark:text-slate-300;
+  }
+
+  .eyebrow {
+    @apply mb-3 flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase text-blue-700 dark:text-blue-300;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    content: '';
+    @apply h-px w-8 bg-current opacity-40;
+  }
+
+  .section-title {
+    @apply flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight dark:text-white;
+  }
+
+  .section-icon {
+    @apply w-10 h-10 p-2 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300;
+  }
+
+  .panel {
+    @apply rounded-2xl bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-700 transition-colors hover:border-blue-400 dark:hover:border-blue-400;
+    background-image: linear-gradient(125deg, rgb(59 130 246 / 0.06), transparent 50%);
+  }
+
+  .preview {
+    @apply mb-4 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 ring-1 ring-slate-500/15;
+  }
+
+  .preview img {
+    @apply w-full object-cover motion-safe:transition-transform motion-safe:duration-300;
+  }
+
+  .preview a:hover img {
+    @apply motion-safe:scale-[1.03];
+  }
+
+  .preview + h3 {
+    @apply tracking-tight text-balance dark:text-slate-50;
+  }
+
+  .preview + h3 a {
+    @apply hover:text-blue-700 dark:hover:text-blue-300 transition-colors;
+  }
+
+  .article-title {
+    @apply px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold tracking-tight text-balance dark:text-white;
+    line-height: 1.1;
+  }
+
+  .article-summary {
+    @apply max-w-3xl mx-auto mt-5 mb-9 px-4 sm:px-6 text-lg md:text-xl text-slate-600 dark:text-slate-300;
+    line-height: 1.6;
+  }
+
+  .ink {
+    @apply relative inline-block text-blue-700 dark:text-blue-300;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    letter-spacing: -0.045em;
+  }
+
+  main {
+    background: linear-gradient(to bottom, rgb(59 130 246 / 0.055), transparent 22rem);
+  }
+
+  main .prose :where(h2, h3) {
+    scroll-margin-top: 6rem;
+    letter-spacing: -0.025em;
+  }
+
+  main .prose :where(a) {
+    text-underline-offset: 0.2em;
+  }
+
+  main .prose {
+    overflow-wrap: anywhere;
+  }
+
+  main .prose :where(code)::before,
+  main .prose :where(code)::after {
+    content: none;
+  }
+
+  main .prose :where(:not(pre) > code) {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-blue-800 dark:bg-slate-800 dark:text-blue-200;
+  }
+
+  .ink::after {
+    content: '';
+    position: absolute;
+    inset: 98% -2% auto;
+    height: 0.14em;
+    border-top: 0.055em solid currentColor;
+    border-radius: 50%;
+    transform: rotate(-3deg);
+    opacity: 0.65;
+  }
+
   .text-page {
     color: var(--aw-color-text-page);
   }
@@ -20,7 +129,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-full shadow-md border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800;
+    @apply inline-flex items-center justify-center rounded-xl border-slate-300 border bg-transparent font-medium text-center text-base text-page leading-snug transition-colors py-3 px-6 duration-200 focus-visible:ring-blue-500 focus-visible:ring-2 focus-visible:ring-offset-2 hover:bg-slate-100 hover:border-slate-400 dark:text-slate-200 dark:border-slate-600 dark:hover:bg-slate-800;
   }
 
   .btn-ghost {
@@ -33,10 +142,11 @@
 }
 
 #header.scroll {
-  @apply shadow-md md:shadow-lg bg-white md:bg-white/90 md:backdrop-blur-sm dark:bg-slate-900 dark:md:bg-slate-900/90;
+  @apply bg-white/95 backdrop-blur-md dark:bg-slate-900/95;
 }
 
-.dropdown:hover .dropdown-menu {
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
   display: block;
 }
 

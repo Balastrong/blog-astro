@@ -16,7 +16,7 @@ const meta: MetaSEO = {
   author: 'Leonardo Montini',
 };
 
-const tutorialsCount = tanStackTutorials.reduce((acc, tutorial) => acc + tutorial.chapters.length, 0);
+const videoCount = tanStackTutorials.flatMap(({ chapters }) => chapters).filter(({ video }) => video).length;
 ---
 
 <Schema
@@ -60,73 +60,47 @@ const tutorialsCount = tanStackTutorials.reduce((acc, tutorial) => acc + tutoria
 />
 
 <Layout {meta}>
-  <section class="relative">
-    <div class="absolute inset-0 bg-blue-50 dark:bg-slate-800 pointer-events-none mb-32" aria-hidden="true"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 mb-12 flex flex-col gap-4">
-      <div class="pt-8 sm:pt-6 lg:pt-12">
-        <div class="mb-8 md:mx-auto text-center max-w-3xl">
-          <p class="text-base text-primary dark:text-blue-200 font-semibold tracking-wide uppercase">Tutorial</p>
-          <h1 class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading">TanStack</h1>
-          <p class="max-w-3xl mx-auto sm:text-center text-xl text-muted dark:text-slate-400">
-            High-quality open-source software for web developers
-          </p>
-        </div>
-      </div>
-      <div
-        class="max-w-full prose dark:prose-invert prose-a:text-primary dark:prose-a:text-blue-400 prose-p:mt-0 prose-p:mb-3"
-      >
-        <p>
-          On this page you'll find an overview of the <strong>{tutorialsCount}</strong> tutorials I've created covering various
-          TanStack libraries.
-        </p>
-        <p>
-          While the
-          <a
-            href="https://tanstack.com/"
-            target="_blank"
-            title="TanStack Official Documentation"
-            data-analytics="tanstack-official-docs">official documentation</a
-          > is the best starting point, this collection offers <i>step by step tutorials</i> where we work together to build
-          <strong>practical examples</strong>.
-        </p>
-        <p>
-          Each video includes a link to a repository containing the code, where
-          <i>each branch typically corresponds to a specific video/chapter</i>. Some videos also have an article
-          version, though I haven't written them all. If you create an article based on one of my videos, I'd be
-          <strong>happy to link it here</strong>.
-        </p>
-        <p>Enjoy!</p>
-      </div>
-      <div class="flex gap-2 flex-row flex-wrap items-center">
-        <div class="font-medium mx-auto min-[500px]:mx-0">
-          Jump to<span class="hidden min-[500px]:inline-block">:</span>
-        </div>
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pb-14">
+    <header class="py-10 sm:py-12">
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tighter dark:text-white">
+        TanStack <span class="ink">Tutorials</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted dark:text-slate-300">
+        Learn TanStack with {videoCount} free video tutorials. Follow along with the code or read the articles at your own pace.
+      </p>
+    </header>
+    <div class="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-12">
+      <nav aria-label="Tutorial series" class="lg:sticky lg:top-24 self-start">
+        <h2 class="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-3">Browse by series</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2">
         {
           tanStackTutorials.map((tutorial) => (
             <a
               href={`#${tutorial.key}`}
-              class="w-full min-[500px]:w-fit"
+              class="panel flex items-center gap-2 px-3 py-3 text-sm font-semibold dark:text-white"
               title={`Jump to ${tutorial.title}`}
               data-analytics={`tanstack-jump-${tutorial.key}`}
             >
-              <div
-                class:list={[
-                  'text-white px-3 py-1 rounded-full font-semibold hover:bg-opacity-85 transition ease-in duration-200 text-center',
-                  `bg-${tutorial.mainColor}`,
-                ]}
-              >
-                {tutorial.title.replace('TanStack ', '')}
-              </div>
+              <span class={`w-2 h-2 shrink-0 rounded-full bg-${tutorial.mainColor}`}></span>
+              {tutorial.title.replace('TanStack ', '')}
+              <span class="ml-auto tabular-nums text-slate-600 dark:text-slate-400">
+                {tutorial.chapters.filter(({ video }) => video).length}<span class="sr-only"> videos</span>
+              </span>
             </a>
           ))
         }
-      </div>
-      <div class="flex flex-col gap-8">
+        </div>
+        <a href="https://tanstack.com/" target="_blank" data-analytics="tanstack-official-docs"
+          class="inline-block mt-4 text-sm text-blue-700 dark:text-blue-300 hover:underline">
+          Official TanStack docs
+        </a>
+      </nav>
+      <div class="min-w-0 flex flex-col gap-10">
         {
           tanStackTutorials.map((tutorial) => (
             <TutorialGrid tutorial={tutorial}>
               {tutorial.chapters.map((chapter, index) => (
-                <TutorialCard chapterNumber={index + 1} chapter={chapter} mainColor={tutorial.mainColor} />
+                <TutorialCard chapterNumber={index + 1} chapter={chapter} />
               ))}
             </TutorialGrid>
           ))

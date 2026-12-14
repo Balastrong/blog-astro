@@ -11,6 +11,7 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@Devmy',
     recording: 'https://www.youtube.com/watch?v=LyR9nvjXNzI',
+    cover: 'devmy-open-source.webp',
   },
   {
     date: '2023-10-23',
@@ -21,6 +22,7 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@ContinuousDeliverySpark',
     recording: 'https://www.youtube.com/watch?v=4s-rDXEjArw',
+    cover: 'continuous-delivery.webp',
   },
   {
     date: '2024-02-12',
@@ -31,6 +33,7 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@giuppidev',
     recording: 'https://www.youtube.com/watch?v=UHf5WJzgSwA',
+    cover: 'github-star.webp',
   },
   {
     date: '2024-09-24',
@@ -41,6 +44,7 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@giuppidev',
     recording: 'https://www.youtube.com/watch?v=WBwodqVUmWs',
+    cover: 'giuppi-tanstack.webp',
   },
   {
     date: '2024-10-14',
@@ -51,6 +55,7 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@giuppidev',
     recording: 'https://www.youtube.com/watch?v=SU-ncWr4UTQ',
+    cover: 'giuppi-react.webp',
   },
   {
     date: '2024-10-30',
@@ -61,11 +66,14 @@ export const speakingSessions: SpeakingSession[] = [
     language: '🇮🇹',
     eventUrl: 'https://www.youtube.com/@Zavy86',
     recording: 'https://www.youtube.com/watch?v=n7f22yU3GFQ',
+    cover: 'github-best-practices.webp',
   },
   {
     date: '2024-08-06',
     title: 'TanStack Router: Navigare tra le pagine di una Single Page Application',
     event: 'Quattro Dev e un Meetup',
+    eventUrl: 'https://f.technology/blog/eventi/4-dev-e-un-meetup/',
+    cover: 'quattro-dev.webp',
     mode: 'in-person',
     language: '🇮🇹',
     type: 'session',
@@ -74,6 +82,7 @@ export const speakingSessions: SpeakingSession[] = [
     date: '2024-10-23',
     title: 'How GitHub Copilot is assisting my flight, until it takes full control',
     event: 'Codemotion Milan 2024',
+    cover: 'codemotion-milan.webp',
     type: 'session',
     mode: 'in-person',
     language: '🇬🇧',
@@ -99,6 +108,8 @@ export const speakingSessions: SpeakingSession[] = [
     mode: 'remote',
     language: '🇬🇧',
     eventUrl: 'https://academy.claranet.it/pages/software-engineering-secure-api',
+    cover: 'claranet-api.webp',
+    coverTitle: 'Securing APIs',
   },
   {
     date: '2025-03-21',
@@ -140,6 +151,8 @@ export const speakingSessions: SpeakingSession[] = [
     mode: 'remote',
     language: '🇬🇧',
     eventUrl: 'https://academy.claranet.it/pages/frontend-rendering-software-engineering-days',
+    cover: 'claranet-frontend.webp',
+    coverTitle: 'Frontend Rendering',
   },
   {
     date: '2025-05-17',
@@ -163,6 +176,7 @@ export const speakingSessions: SpeakingSession[] = [
   {
     date: '2025-11-08',
     title: 'Coding Agents are here, keep your sunglasses on',
+    image: 'devfest-pescara.webp',
     event: 'DevFest Pescara 2025',
     type: 'session',
     mode: 'in-person',
@@ -187,6 +201,8 @@ export const speakingSessions: SpeakingSession[] = [
     mode: 'remote',
     language: '🇬🇧',
     eventUrl: 'https://academy.claranet.it/pages/coding-agents-sed9',
+    cover: 'claranet-agents.webp',
+    coverTitle: 'Coding Agents',
   },
   {
     date: '2026-01-21',
@@ -196,6 +212,7 @@ export const speakingSessions: SpeakingSession[] = [
     mode: 'remote',
     language: '🇬🇧',
     eventUrl: 'https://academy.claranet.it/pages/interactive-user-interface-in-ai-chats',
+    cover: 'claranet-ai-chats.webp',
   },
   {
     date: '2026-04-09',
@@ -224,5 +241,6 @@ export const speakingSessions: SpeakingSession[] = [
     mode: 'in-person',
     language: '🇮🇹',
     eventUrl: 'https://firenze.dev/event/belle-le-demo-ai',
+    cover: 'firenze-dev.webp',
   },
 ];
