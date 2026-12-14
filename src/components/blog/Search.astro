@@ -1,0 +1,120 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getAsset } from '~/utils/permalinks';
+---
+
+<dialog
+  id="article-search"
+  lang="en"
+  aria-labelledby="search-title"
+  data-index={getAsset('search.json')}
+  class="mx-auto mt-[8dvh] w-[min(40rem,94vw)] max-h-[85dvh] rounded-2xl bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/50 dark:bg-slate-900 dark:text-white"
+>
+  <div class="flex flex-col max-h-[85dvh]">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="search-title" class="text-xl font-bold">Search articles</h2>
+        <form method="dialog">
+          <button aria-label="Close search" class="p-2"><Icon name="tabler:x" class="w-5 h-5" /></button>
+        </form>
+      </div>
+      <input type="search" aria-label="Search articles" placeholder="Search titles and article text…" />
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <select aria-label="Topic" name="topic"><option value="">All topics</option></select>
+        <select aria-label="Year" name="year"><option value="">All years</option></select>
+      </div>
+      <p role="status" class="mt-3 text-sm text-muted dark:text-slate-300"></p>
+    </div>
+    <ul class="overflow-y-auto overscroll-contain divide-y divide-slate-200 dark:divide-slate-800"></ul>
+  </div>
+</dialog>
+
+<style>
+  input, select {
+    @apply min-w-0 w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 focus-visible:outline-blue-500;
+  }
+  :global(body:has(#article-search[open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { searchPosts, type SearchEntry } from '~/utils/search';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#article-search')!;
+  const input = dialog.querySelector('input')!;
+  const topic = dialog.querySelector<HTMLSelectElement>('[name=topic]')!;
+  const year = dialog.querySelector<HTMLSelectElement>('[name=year]')!;
+  const status = dialog.querySelector('[role=status]')!;
+  const list = dialog.querySelector('ul')!;
+  let entries: SearchEntry[] | undefined;
+  let loading = false;
+
+  function render() {
+    if (!entries) return;
+    const results = searchPosts(entries, input.value, topic.value, year.value);
+    status.textContent = results.length ? `${results.length} article${results.length === 1 ? '' : 's'}` : 'No matching articles.';
+    list.replaceChildren(...results.map((entry) => {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = entry.url;
+      link.className = 'block px-5 py-3 font-semibold hover:bg-blue-50 focus:bg-blue-50 dark:hover:bg-slate-800 dark:focus:bg-slate-800';
+      const meta = document.createElement('span');
+      meta.className = 'block text-xs mb-1 text-blue-700 dark:text-blue-300';
+      meta.textContent = entry.year;
+      link.append(meta, entry.title);
+      row.append(link);
+      return row;
+    }));
+    list.scrollTop = 0;
+  }
+
+  async function openSearch() {
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+    input.select();
+    if (entries || loading) return;
+    loading = true;
+    status.textContent = 'Loading articles…';
+    try {
+      const response = await fetch(dialog.dataset.index!);
+      if (!response.ok) throw new Error(`Search index: HTTP ${response.status}`);
+      const data: SearchEntry[] = await response.json();
+      const tags = [...new Set(data.flatMap((entry) => entry.tags))].sort();
+      const years = [...new Set(data.map((entry) => entry.year))].sort().reverse();
+      topic.append(...tags.map((tag) => new Option(tag, tag)));
+      year.append(...years.map((value) => new Option(value, value)));
+      entries = data;
+      render();
+    } catch (error) {
+      console.error('Cannot load search index:', error);
+      status.textContent = 'Could not load articles. Close and reopen search to retry.';
+    } finally {
+      loading = false;
+    }
+  }
+
+  dialog.addEventListener('input', render);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.querySelectorAll('[data-search]').forEach((button) => button.addEventListener('click', openSearch));
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown') list.querySelector('a')?.focus();
+    if (event.key === 'Enter') list.querySelector('a')?.click();
+  });
+  list.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const row = document.activeElement?.closest('li');
+    const next = event.key === 'ArrowUp' ? row?.previousElementSibling : row?.nextElementSibling;
+    if (next) next.querySelector('a')?.focus();
+    else if (event.key === 'ArrowUp') input.focus();
+  });
+</script>

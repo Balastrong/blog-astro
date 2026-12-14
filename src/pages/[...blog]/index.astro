@@ -3,7 +3,6 @@ import { Schema } from 'astro-seo-schema';
 import GridItemSmall from '~/components/blog/GridItemSmall.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 import ToBlogLink from '~/components/blog/ToBlogLink.astro';
-import { TopProgress } from '~/components/common/TopProgress';
 import { BLOG } from '~/config.mjs';
 import Layout from '~/layouts/PageLayout.astro';
 import { type MetaSEO, type Post } from '~/types';
@@ -114,7 +113,7 @@ const meta: MetaSEO = {
 />
 
 <Layout {meta} lang={post.language}>
-  <TopProgress client:only />
+  <div id="reading-progress" class="fixed h-1 left-0 right-0 top-0 bg-blue-600 z-50 origin-left scale-x-0" aria-hidden="true"></div>
   <SinglePost post={post} image={meta.image} url={url} />
   <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-5">
     {
@@ -151,3 +150,14 @@ const meta: MetaSEO = {
   </div>
   <ToBlogLink />
 </Layout>
+
+<script>
+  const progress = document.getElementById('reading-progress')!;
+  function updateProgress() {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0})`;
+  }
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>

@@ -46,6 +46,10 @@ export const headerData = {
 };
 
 export const footerData = {
+  links: [
+    ...headerData.links.flatMap((link) => link.links ?? (link.href ? [{ text: link.text, href: link.href }] : [])),
+    ...headerData.actions,
+  ],
   socialLinks: [
     { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: youTubeChannelUrlSubscribe },
     { ariaLabel: 'Bluesky', icon: 'tabler:brand-bluesky', href: blueskyUrl },

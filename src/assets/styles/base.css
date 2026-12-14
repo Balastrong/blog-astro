@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(*) {
+    display: none;
+  }
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 @layer components {
   .page-intro {
     @apply mx-auto max-w-3xl text-center pt-12 pb-8 md:pt-16 md:pb-12;
@@ -60,6 +81,7 @@
 
   .article-title {
     @apply px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold tracking-tight text-balance dark:text-white;
+    overflow-wrap: anywhere;
     line-height: 1.1;
   }
 

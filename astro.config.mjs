@@ -43,7 +43,18 @@ export default defineConfig({
   vite: {
     css: {
       postcss: {
-        plugins: [tailwindcss(), autoprefixer()],
+        plugins: [
+          tailwindcss(),
+          autoprefixer(),
+          {
+            postcssPlugin: 'inter-font-display',
+            Declaration: {
+              'font-display'(decl) {
+                if (decl.source?.input.file?.includes('@fontsource/inter/')) decl.value = 'optional';
+              },
+            },
+          },
+        ],
       },
     },
   },

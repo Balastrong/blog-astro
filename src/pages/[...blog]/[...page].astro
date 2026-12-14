@@ -6,6 +6,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import BlogList from '~/components/blog/List.astro';
 import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/blog/Pagination.astro';
+import { Icon } from 'astro-icon/components';
 
 import { fetchPosts } from '~/utils/blog';
 import { BLOG_BASE } from '~/utils/permalinks';
@@ -35,9 +36,12 @@ const meta = {
       <Headline subtitle="Notes and tutorials on open source, GitHub and web development.">
         Leonardo's <span class="ink">Blog</span>
       </Headline>
-      <div class="max-w-full">
-        <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-      </div>
+    </div>
+    <div class="flex flex-wrap justify-between items-center gap-2">
+      <button data-search aria-haspopup="dialog" class="btn gap-2 py-2 px-3 text-sm">
+        <Icon name="tabler:search" class="w-4 h-4" /> Search by text, topic or year
+      </button>
+      <div class="max-w-full"><Pagination prevUrl={page.url.prev} nextUrl={page.url.next} /></div>
     </div>
     <div transition:animate="slide" transition:name="list">
       <BlogList posts={page.data} />

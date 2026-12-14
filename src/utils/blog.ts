@@ -44,7 +44,7 @@ const getLanguageFromId = (id: string): Language => {
 
 const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> => {
   const { id, data } = post;
-  const { Content, remarkPluginFrontmatter } = await render(post);
+  const { Content, headings, remarkPluginFrontmatter } = await render(post);
 
   const language = getLanguageFromId(id);
 
@@ -79,7 +79,8 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     ...rest,
 
     Content,
-    // or 'body' in case you consume from API
+    headings,
+    searchText: remarkPluginFrontmatter.searchText,
 
     permalink: generatePermalink({ id, slug, publishDate, series }),
     readingTime: remarkPluginFrontmatter?.readingTime,

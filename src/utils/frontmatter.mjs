@@ -7,5 +7,11 @@ export function readingTimeRemarkPlugin() {
     const readingTime = Math.ceil(getReadingTime(textOnPage).minutes);
 
     file.data.astro.frontmatter.readingTime = readingTime;
+    file.data.astro.frontmatter.searchText = tree.children
+      .filter(({ type }) => type !== 'mdxjsEsm' && type !== 'yaml')
+      .map((node) => toString(node))
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim();
   };
 }

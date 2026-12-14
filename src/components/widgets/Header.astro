@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
+import Search from '~/components/blog/Search.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 
@@ -53,6 +54,9 @@ const {
         <Logo />
       </a>
       <div class="flex items-center md:hidden">
+        <button data-search aria-label="Search articles" aria-haspopup="dialog" class="p-2">
+          <Icon name="tabler:search" class="w-5 h-5" />
+        </button>
         {showToggleTheme && <ToggleTheme />}
         <ToggleMenu />
       </div>
@@ -106,6 +110,10 @@ const {
     </nav>
     <div class:list={[{ 'ml-auto': position === 'left' }, 'md:self-center flex items-center md:mb-0']}>
       <div class="hidden items-center md:flex">
+        <button data-search aria-label="Search articles" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"
+          title="Search articles (⌘ K / Ctrl K)" class="p-2.5 rounded-lg text-muted dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <Icon name="tabler:search" class="w-5 h-5" />
+        </button>
         {showToggleTheme && <ToggleTheme iconClass="w-5 h-5" />}
 
         {
@@ -143,3 +151,4 @@ const {
     </div>
   </div>
 </header>
+<Search />

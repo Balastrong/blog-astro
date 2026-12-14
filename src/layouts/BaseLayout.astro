@@ -3,7 +3,7 @@ import '~/assets/styles/base.css';
 
 import MetaTags from '~/components/common/MetaTags.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
-import ActiveVisitors from '~/components/widgets/ActiveVisitors';
+import ActiveVisitors from '~/components/widgets/ActiveVisitors.astro';
 
 import { type MetaSEO } from '~/types';
 import { SITE } from '~/config.mjs';
@@ -42,7 +42,7 @@ const { textDirection } = SITE;
   <body class="antialiased text-page bg-light dark:text-slate-300 tracking-tight dark:bg-dark">
     <slot />
     <BasicScripts />
-    <ActiveVisitors client:only />
+    <ActiveVisitors />
     <style is:global>
       img {
         content-visibility: auto;

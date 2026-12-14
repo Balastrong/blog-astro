@@ -10,32 +10,28 @@ type Link = {
   icon?: string;
 };
 
-type Links = {
-  title?: string;
-  links: Link[];
-};
-
 export type Props = {
-  links?: Links[];
+  links: Link[];
   secondaryLinks?: Link[];
   socialLinks: Link[];
   footNote?: string;
   theme?: string;
 };
 
-const { socialLinks = [], theme = 'light' } = Astro.props;
+const { links, socialLinks = [], theme = 'light' } = Astro.props;
 ---
 
 <footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-800']}>
   <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-3 py-8">
-      <a href={getHomePermalink()} class="font-semibold tracking-tight hover:text-blue-700 dark:hover:text-blue-300">
-        {SITE.name}
-      </a>
+  <div class="relative max-w-6xl mx-auto px-5 sm:px-8 dark:text-slate-300">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 py-10">
+      <div class="text-center md:text-left">
+        <a href={getHomePermalink()} class="text-lg font-bold tracking-tight hover:text-blue-700 dark:hover:text-blue-300">
+          {SITE.name}
+        </a>
       {
         socialLinks?.length ? (
-          <ul class="flex flex-wrap justify-center">
+          <ul class="flex flex-wrap justify-center md:justify-start md:-ml-2 mt-2">
             {socialLinks.map(({ ariaLabel, href, text, icon }) => (
               <li>
                 <a
@@ -55,6 +51,10 @@ const { socialLinks = [], theme = 'light' } = Astro.props;
           ''
         )
       }
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 justify-center md:justify-end max-w-md text-sm font-medium">
+        {links.map(({ text, href }) => <a href={href} class="hover:text-blue-700 dark:hover:text-blue-300">{text}</a>)}
+      </nav>
     </div>
   </div>
 </footer>

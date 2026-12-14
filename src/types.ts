@@ -1,4 +1,4 @@
-import type { ImageMetadata } from 'astro';
+import type { ImageMetadata, MarkdownHeading } from 'astro';
 import type { Language } from './utils/blog';
 
 export type Post = {
@@ -16,6 +16,8 @@ export type Post = {
   permalink?: string;
 
   youtubeId?: string;
+  headings: MarkdownHeading[];
+  searchText: string;
 
   draft?: boolean;
 

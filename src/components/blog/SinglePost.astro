@@ -20,6 +20,8 @@ export type Props = {
 };
 
 const { post, image, url } = Astro.props;
+const sections = post.headings.filter(({ depth }) => depth === 2);
+const contentsLabel = { en: 'On this page', it: 'In questa pagina', es: 'En esta página' }[post.language];
 ---
 
 <section class="pt-8 sm:pt-12 mx-auto">
@@ -106,10 +108,25 @@ const { post, image, url } = Astro.props;
         )
       }
     </header>
-    <div
-      class="mx-auto px-6 sm:px-6 max-w-3xl prose prose-lg lg:prose-xl dark:prose-invert dark:prose-headings:text-slate-300 prose-md prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8"
-    >
-      {post.Content ? <post.Content /> : <Fragment set:html={post.content} />}
+    <div class="relative max-w-3xl mx-auto mt-8">
+      {sections.length >= 3 && (
+        <aside class="article-index">
+          <nav aria-label={contentsLabel} class="border-l-2 border-blue-200 dark:border-blue-900 pl-4">
+            <h2 class="text-sm font-bold mb-3 dark:text-white">{contentsLabel}</h2>
+            <ol class="space-y-2 text-sm leading-snug text-slate-600 dark:text-slate-400">
+              {sections.map(({ slug, text }) => (
+                <li><a href={`#${slug}`} class="hover:text-blue-700 dark:hover:text-blue-300">{text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+      )}
+      <div
+        data-article
+        class="px-6 prose prose-lg lg:prose-xl max-w-none dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg"
+      >
+        {post.Content ? <post.Content /> : <Fragment set:html={post.content} />}
+      </div>
     </div>
     <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-8 flex justify-between flex-col sm:flex-row">
       <PostTags tags={post.tags} class="mr-5" />
@@ -120,3 +137,56 @@ const { post, image, url } = Astro.props;
     </div>
   </article>
 </section>
+
+<style>
+  .article-index {
+    @apply mx-6 mb-8;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 1120px) {
+    .article-index {
+      @apply absolute left-full inset-y-0 m-0;
+      width: min(14rem, 50vw - 25.5rem);
+    }
+
+    .article-index nav {
+      @apply sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto;
+    }
+  }
+
+  [data-article] :global(pre:has(> code)) {
+    padding-top: 2.75rem;
+  }
+</style>
+
+<script>
+  const [copy, copied, failed] = document.documentElement.lang === 'it'
+    ? ['Copia', 'Copiato', 'Copia non riuscita']
+    : document.documentElement.lang === 'es'
+      ? ['Copiar', 'Copiado', 'Error al copiar']
+      : ['Copy', 'Copied', 'Copy failed'];
+
+  document.querySelectorAll<HTMLElement>('[data-article] pre > code').forEach((code) => {
+    const pre = code.parentElement!;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'absolute right-2 top-2 rounded-md bg-slate-700 px-2 py-1 text-xs text-white hover:bg-slate-600';
+    button.textContent = copy;
+    button.setAttribute('aria-live', 'polite');
+    pre.before(wrapper);
+    wrapper.append(pre, button);
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = copied;
+      } catch (error) {
+        console.error('Cannot copy code:', error);
+        button.textContent = failed;
+      }
+      setTimeout(() => { button.textContent = copy; }, 2000);
+    });
+  });
+</script>

@@ -15,4 +15,6 @@ Use `nvm install` and `nvm use` to select the Node 26 version pinned in [`.nvmrc
 
 The [content collections](./src/content.config.ts) load posts and newsletter issues from `src/content/`. Keep published post slugs and paths stable when editing or translating articles so existing links continue to work.
 
+Article search (`Ctrl+K` / `Cmd+K`) loads the static `search.json` index on demand. It includes published English posts only and supports combined text, tag and publication year filters. Translations remain available from individual posts. Use level-two headings for sections: posts with at least three get an automatic table of contents.
+
 Use the permalink helpers for page URLs: Netlify serves pages with a trailing slash. The sitemap omits tag, series, and paginated blog pages marked `noindex`.

@@ -1,0 +1,46 @@
+<a
+  id="active-visitors"
+  href="https://youtu.be/HAOMTH4uCkE"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-4 right-4 z-30 rounded-full bg-blue-100 dark:bg-blue-900 px-3 py-1.5 text-sm shadow-md hover:shadow-lg"
+  hidden
+>
+  <span class="inline-block w-2 h-2 mr-1 rounded-full bg-green-500 motion-safe:animate-pulse"></span>
+  <span data-count></span>
+  <span class="sr-only"> online visitors — Watch the related video</span>
+</a>
+
+<script>
+  const badge = document.querySelector<HTMLAnchorElement>('#active-visitors')!;
+  const count = badge.querySelector('[data-count]')!;
+  const interval = 60_000;
+  let requests = 0;
+
+  async function refresh() {
+    try {
+      const cached = localStorage.getItem('active_visitor_count');
+      const age = Date.now() - Number(localStorage.getItem('active_visitor_timestamp'));
+      if (cached !== null && age >= 0 && age < interval) {
+        count.textContent = cached;
+      } else {
+        requests++;
+        const response = await fetch('/api/visitor-count-v2');
+        if (!response.ok) throw new Error(`Visitor count: HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data.success || !Number.isSafeInteger(data.count) || data.count < 0) {
+          throw new Error('Invalid visitor count');
+        }
+        count.textContent = String(data.count);
+        localStorage.setItem('active_visitor_count', String(data.count));
+        localStorage.setItem('active_visitor_timestamp', String(Date.now()));
+      }
+      badge.hidden = false;
+    } catch (error) {
+      badge.hidden = true;
+      console.error('Error fetching visitor count:', error);
+    }
+    if (requests < 5) setTimeout(refresh, interval);
+  }
+  refresh();
+</script>

@@ -1,14 +1,39 @@
 ---
-const { id } = Astro.props;
+import { Icon } from 'astro-icon/components';
+import { NEWSLETTER_BASE } from '~/utils/permalinks';
+
+const id = Astro.props.id.replace(/^\\_/, '_');
+const newsletter = Astro.url.pathname.startsWith(`/${NEWSLETTER_BASE}/`);
 ---
 
-<div class="pb-[56.25%] h-0 relative">
-  <iframe
-    width="100%"
-    height="100%"
-    class="absolute rounded-md"
-    src={'https://www.youtube.com/embed/' + id}
-    title="YouTube Video"
-    loading="lazy"
-    allowfullscreen></iframe>
-</div>
+{newsletter ? (
+  <div class="pb-[56.25%] h-0 relative">
+    <iframe width="100%" height="100%" class="absolute rounded-md" src={`https://www.youtube.com/embed/${id}`} title="YouTube Video" loading="lazy" allowfullscreen></iframe>
+  </div>
+) : (
+  <div class="not-prose aspect-video relative rounded-xl overflow-hidden bg-slate-950">
+    <a href={`https://www.youtube.com/watch?v=${id}`} data-youtube={id} class="group block h-full" aria-label="Play YouTube video">
+      <img alt="" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} width="480" height="360" loading="lazy" class="w-full h-full object-cover" />
+      <span class="absolute inset-0 grid place-items-center bg-black/15">
+        <Icon name="tabler:brand-youtube-filled" class="w-16 h-16 text-white drop-shadow-lg group-hover:text-red-500 transition-colors" />
+      </span>
+    </a>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-youtube]').forEach((preview) => {
+    preview.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube-nocookie.com/embed/${preview.dataset.youtube}?autoplay=1`;
+      player.title = 'YouTube Video';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      player.className = 'w-full h-full';
+      preview.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>
