@@ -88,10 +88,10 @@ const services = [
 
 <Layout {meta}>
   <div class="mx-auto max-w-2xl lg:max-w-6xl px-5 sm:px-8 py-6 sm:py-10 lg:py-12 grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-20">
-    <header class="self-start lg:sticky lg:top-24">
+    <header class="self-start [container-type:inline-size]">
       <img src={portrait.src} alt="Leonardo Montini" width={portrait.width} height={portrait.height}
         class="w-full max-w-[400px] rounded-2xl" fetchpriority="high" />
-      <h1 class="mt-5 text-4xl sm:text-6xl lg:text-5xl font-bold tracking-tighter dark:text-white">
+      <h1 class="mt-5 text-[clamp(1.875rem,10.8cqw,3.75rem)] font-bold leading-tight tracking-tighter dark:text-white">
         Let's work <span class="ink">together</span>
       </h1>
       <p class="mt-5 sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">

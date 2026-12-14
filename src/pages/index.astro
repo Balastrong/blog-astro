@@ -90,8 +90,15 @@ const [latestPosts, videos] = await Promise.all([findLatestPosts({ count: 6 }), 
     </Fragment>
 
     <Fragment slot="subtitle">
-      I'm a <b>software engineer</b> and <b>DevRel</b>. I love getting on stage to share what I've learned by building
-      things, especially the stuff I wish someone had shown me sooner.
+      <span class="mb-2 block text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
+        Software Engineer
+        <span class="font-[Georgia,serif] text-[1.2em] italic leading-none text-blue-700 dark:text-blue-300">&amp;</span>
+        DevRel
+      </span>
+      <span class="block text-balance lg:text-pretty">
+        I love getting on stage to share what I've learned by building things, especially the stuff
+        <em class="font-[Georgia,serif] text-xl leading-none">I wish someone had shown me sooner.</em>
+      </span>
       <span class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
         <a
           class="hover:underline underline-offset-4"

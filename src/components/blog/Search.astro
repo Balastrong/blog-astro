@@ -20,8 +20,14 @@ import { getAsset } from '~/utils/permalinks';
       </div>
       <input type="search" aria-label="Search articles" placeholder="Search titles and article text…" />
       <div class="mt-3 grid grid-cols-2 gap-3">
-        <select aria-label="Topic" name="topic"><option value="">All topics</option></select>
-        <select aria-label="Year" name="year"><option value="">All years</option></select>
+        <div class="relative">
+          <select aria-label="Topic" name="topic"><option value="">All topics</option></select>
+          <Icon name="tabler:chevron-down" aria-hidden="true" class="pointer-events-none absolute inset-y-0 end-2.5 my-auto h-4 w-4 forced-colors:hidden" />
+        </div>
+        <div class="relative">
+          <select aria-label="Year" name="year"><option value="">All years</option></select>
+          <Icon name="tabler:chevron-down" aria-hidden="true" class="pointer-events-none absolute inset-y-0 end-2.5 my-auto h-4 w-4 forced-colors:hidden" />
+        </div>
       </div>
       <p role="status" class="mt-3 text-sm text-muted dark:text-slate-300"></p>
     </div>
@@ -32,6 +38,9 @@ import { getAsset } from '~/utils/permalinks';
 <style>
   input, select {
     @apply min-w-0 w-full p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 focus-visible:outline-blue-500;
+  }
+  select {
+    @apply appearance-none pe-8 [color-scheme:light] dark:[color-scheme:dark] forced-colors:appearance-auto;
   }
   :global(body:has(#article-search[open])) {
     overflow: hidden;
