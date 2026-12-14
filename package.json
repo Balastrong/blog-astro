@@ -43,7 +43,7 @@
     "vitest": "^1.4.0"
   },
   "engines": {
-    "node": ">=24"
+    "node": "^26.0.0"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

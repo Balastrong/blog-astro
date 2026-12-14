@@ -6,7 +6,7 @@ You can find the deployed version at [https://leonardomontini.dev/](https://leon
 
 ## Development
 
-Use the Node version in [`.nvmrc`](./.nvmrc), install dependencies with `pnpm install`, and run `pnpm dev`.
+Use `nvm install` and `nvm use` to select the Node 26 version pinned in [`.nvmrc`](./.nvmrc), then run `pnpm install` and `pnpm dev`. Netlify reads the same Node pin for builds.
 
 - Dependency updates only resolve releases at least 24 hours old, as configured in [pnpm-workspace.yaml](./pnpm-workspace.yaml).
 - `pnpm build` generates the static site in `dist/`, which Netlify publishes. Netlify Functions are deployed separately.

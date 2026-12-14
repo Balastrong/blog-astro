@@ -1,3 +1,5 @@
+/// <reference types="vitest/jsdom" />
+
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { LAST_SEEN_COUNT_KEY, LAST_SEEN_TIMESTAMP_KEY, overlayStorage } from './overlayStorage';
 
@@ -5,12 +7,14 @@ const { setLastSeen, shouldShowOverlay } = overlayStorage;
 
 describe('overlayStorage', () => {
   beforeEach(() => {
+    vi.stubGlobal('localStorage', jsdom.window.localStorage);
     localStorage.clear();
     vi.useFakeTimers();
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
   describe('setLastSeen', () => {
