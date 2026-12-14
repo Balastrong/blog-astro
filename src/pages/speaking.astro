@@ -118,8 +118,8 @@ const modeIcons = {
         </h2>
         <ol class="divide-y divide-slate-200 dark:divide-slate-800 min-w-0">
           {sessionsByYear[year].map((session) => (
-            <li class="flex items-center gap-4 sm:gap-6 py-6">
-              <div class="flex-1 min-w-0">
+            <li class="flex flex-col-reverse sm:flex-row sm:items-center gap-4 sm:gap-6 py-6">
+              <div class="sm:flex-1 min-w-0">
                 <div class="flex items-center flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
                   <time datetime={session.date} class="font-semibold text-slate-900 dark:text-slate-200">
                     {dateFormat.format(new Date(session.date))}
@@ -164,11 +164,11 @@ const modeIcons = {
                   alt=""
                   width={400}
                   format="webp"
-                  class="hidden sm:block w-32 lg:w-48 aspect-[3/2] object-cover rounded-xl"
+                  class="w-full max-w-sm sm:w-32 lg:w-48 aspect-video sm:aspect-[3/2] object-cover rounded-xl"
                   loading="lazy"
                 />
               ) : session.cover && (
-                <div class="relative hidden sm:block w-32 lg:w-48">
+                <div class="relative w-full max-w-sm sm:w-32 lg:w-48">
                   <Image
                     src={images[`/src/assets/images/speaking/${session.cover}`]}
                     alt=""
@@ -176,7 +176,7 @@ const modeIcons = {
                     loading="lazy"
                   />
                   {session.coverTitle && (
-                    <span aria-hidden="true" class="absolute inset-0 flex items-center px-3 lg:px-5 text-sm lg:text-lg text-white font-bold leading-tight">
+                    <span aria-hidden="true" class="absolute inset-0 flex items-center px-5 sm:px-3 lg:px-5 text-xl sm:text-sm lg:text-lg text-white font-bold leading-tight">
                       {session.coverTitle}
                     </span>
                   )}

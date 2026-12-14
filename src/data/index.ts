@@ -14,6 +14,7 @@ export const headerData = {
   links: [
     {
       text: 'Blog',
+      icon: 'tabler:article',
       href: getBlogPermalink(),
     },
     {
@@ -21,24 +22,29 @@ export const headerData = {
       links: [
         {
           text: 'Contributions',
+          icon: 'tabler:git-pull-request',
           href: getPermalink('/contributions'),
         },
         {
           text: 'My Projects',
+          icon: 'tabler:code',
           href: getPermalink('/projects'),
         },
         {
           text: 'Community Projects',
+          icon: 'tabler:users',
           href: getPermalink('/community-projects'),
         },
       ],
     },
     {
       text: 'TanStack',
+      icon: 'tabler:stack-2',
       href: getPermalink('/tanstack'),
     },
     {
       text: 'Speaking',
+      icon: 'tabler:microphone',
       href: getPermalink('/speaking'),
     },
   ],

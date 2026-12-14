@@ -16,6 +16,7 @@ export default defineConfig({
   base: SITE.basePathname,
 
   output: 'static',
+  prefetch: { prefetchAll: true },
   compressHTML: true,
 
   markdown: {

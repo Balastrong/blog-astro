@@ -1,17 +1,30 @@
 import type { GitHubRepository } from '~/types';
 
 const gitHubApiUrl = 'https://api.github.com/repos/';
+const cache = new Map<string, { expires: number; request: ReturnType<typeof fetchRepoData> }>();
 
-export async function getRepoData(owner: string, repo: string) {
+export function getRepoData(owner: string, repo: string) {
+  const name = `${owner}/${repo}`;
+  const cached = cache.get(name);
+  if (cached && cached.expires > Date.now()) return cached.request;
+
+  const request = fetchRepoData(name).catch((error) => {
+    if (cache.get(name)?.request === request) cache.delete(name);
+    throw error;
+  });
+  cache.set(name, { expires: Date.now() + 10 * 60_000, request });
+  return request;
+}
+
+async function fetchRepoData(name: string) {
   const token = import.meta.env.GITHUB_TOKEN;
   const headers = {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     'X-GitHub-Api-Version': '2022-11-28',
   };
-  const name = `${owner}/${repo}`;
   const [repoResponse, pullRequestResponse] = await Promise.all([
     fetch(gitHubApiUrl + name, { headers }),
-    fetch(`https://api.github.com/search/issues?q=is:pr+repo:${name}+author:Balastrong`, { headers }),
+    fetch(`https://api.github.com/search/issues?q=is:pr+repo:${name}+author:Balastrong&per_page=1`, { headers }),
   ]);
 
   if (!repoResponse.ok) {

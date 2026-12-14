@@ -3,7 +3,6 @@ import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
 import Search from '~/components/blog/Search.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
-import ToggleMenu from '~/components/common/ToggleMenu.astro';
 
 import { getHomePermalink, getAsset } from '~/utils/permalinks';
 
@@ -58,16 +57,38 @@ const {
           <Icon name="tabler:search" class="w-5 h-5" />
         </button>
         {showToggleTheme && <ToggleTheme />}
-        <ToggleMenu />
+        <button type="button" popovertarget="mobile-nav" aria-label="Toggle navigation"
+          class="ml-1 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 dark:text-white">
+          <Icon name="tabler:menu" class="w-6 h-6" />
+          <Icon name="tabler:x" class="w-6 h-6" />
+        </button>
+        <nav id="mobile-nav" popover="auto" aria-label="Main navigation"
+          class="fixed inset-x-3 top-[4.75rem] bottom-auto mx-auto my-0 w-auto max-w-sm max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl p-2 border border-slate-200 dark:border-slate-700 shadow-xl bg-white text-slate-900 dark:bg-slate-900 dark:text-white md:hidden">
+          {links.slice().sort((a, b) => Number(!!a.links) - Number(!!b.links)).map((link) => (
+            <>
+              {link.links && <p class="px-3 pt-4 pb-1 text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400">{link.text}</p>}
+              {(link.links ?? [link]).map(({ text, href, icon }) => (
+                <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}
+                  class="flex items-center gap-3 rounded-xl px-3 py-3 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:aria-[current=page]:bg-blue-400/10 dark:aria-[current=page]:text-blue-300">
+                  {icon && <Icon name={icon} class="w-5 h-5 text-blue-700 dark:text-blue-300" />}
+                  {text}
+                </a>
+              ))}
+            </>
+          ))}
+          {actions.map(({ text, href }) => (
+            <a class="btn btn-primary flex m-1 mt-3 gap-2" href={href} data-analytics="header-cta">
+              <Icon name="tabler:mail" class="w-5 h-5" /> {text}
+            </a>
+          ))}
+        </nav>
       </div>
     </div>
     <nav
-      class="items-center w-full md:w-auto hidden md:flex dark:text-slate-200 h-[calc(100vh-72px)] md:h-auto overflow-y-auto md:overflow-visible md:mx-5"
+      class="items-center hidden md:flex dark:text-slate-200 mx-5"
       aria-label="Main navigation"
     >
-      <ul
-        class="flex flex-col items-center pt-8 md:pt-0 md:flex-row md:self-center w-full md:w-auto text-2xl md:text-base lg:text-base"
-      >
+      <ul class="flex items-center">
         {
           links.map(({ text, href, links: subLinks }) => (
             <li class:list={[subLinks?.length ? 'dropdown' : '']}>
@@ -101,11 +122,6 @@ const {
             </li>
           ))
         }
-        {actions.map(({ text, href }) => (
-          <li class="md:hidden mt-5">
-            <a class="btn btn-primary" href={href} data-analytics="header-cta">{text}</a>
-          </li>
-        ))}
       </ul>
     </nav>
     <div class:list={[{ 'ml-auto': position === 'left' }, 'md:self-center flex items-center md:mb-0']}>
@@ -152,3 +168,10 @@ const {
   </div>
 </header>
 <Search />
+
+<style>
+  button[popovertarget]:has(+ :popover-open) > :first-child,
+  button[popovertarget]:not(:has(+ :popover-open)) > :last-child {
+    display: none;
+  }
+</style>

@@ -18,7 +18,7 @@ const {
   repositories = [],
 } = Astro.props;
 
-const promises = repositories?.map(async ({ owner, repo }) => await getRepoData(owner, repo));
+const promises = repositories.map(({ owner, repo }) => getRepoData(owner, repo));
 
 const items = (await Promise.allSettled(promises))
   .flatMap((res) => {
@@ -90,7 +90,11 @@ const items = (await Promise.allSettled(promises))
               <div class="panel flex flex-col p-5 sm:p-6 [overflow-wrap:anywhere]">
                 <div class="flex items-center gap-2">
                   <img
-                    src={avatar_url}
+                    src={`${avatar_url}${avatar_url.includes('?') ? '&' : '?'}s=64`}
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    decoding="async"
                     alt={login}
                     class={`w-8 h-8 ${type === 'Organization' ? 'rounded-lg' : 'rounded-full'}`}
                   />
