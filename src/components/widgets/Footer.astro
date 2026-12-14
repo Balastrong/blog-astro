@@ -1,60 +1,43 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { SITE } from '~/config.mjs';
+import { socialLinks } from '~/data';
 import { getHomePermalink } from '~/utils/permalinks';
-
-type Link = {
-  text?: string;
-  href?: string;
-  ariaLabel?: string;
-  icon?: string;
-};
-
-export type Props = {
-  links: Link[];
-  secondaryLinks?: Link[];
-  socialLinks: Link[];
-  footNote?: string;
-  theme?: string;
-};
-
-const { links, socialLinks = [], theme = 'light' } = Astro.props;
 ---
 
-<footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-800']}>
-  <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-  <div class="relative max-w-6xl mx-auto px-5 sm:px-8 dark:text-slate-300">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6 py-10">
-      <div class="text-center md:text-left">
-        <a href={getHomePermalink()} class="title-link text-lg font-bold tracking-tight">
-          {SITE.name}
+<footer class="border-t border-slate-200 dark:border-slate-800 md:pb-6">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+    <div class="md:text-left">
+      <a href={getHomePermalink()} class="title-link text-lg font-bold tracking-tight">
+        {SITE.name}
+      </a>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        © {new Date().getFullYear()} · Built with Astro ·
+        <a class="action-link" href="https://github.com/Balastrong/blog-astro">
+          Source code <Icon name="tabler:arrow-up-right" />
         </a>
-      {
-        socialLinks?.length ? (
-          <ul class="flex flex-wrap justify-center md:justify-start md:-ml-2 mt-2">
-            {socialLinks.map(({ ariaLabel, href, text, icon }) => (
-              <li>
-                <a
-                  class="icon-button"
-                  aria-label={ariaLabel}
-                  href={href}
-                  target="_blank"
-                  data-analytics={'footer-social-' + ariaLabel}
-                >
-                  {icon && <Icon name={icon} class="w-5 h-5" />}
-                  <Fragment set:html={text} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          ''
-        )
-      }
-      </div>
-      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 justify-center md:justify-end max-w-md text-sm font-medium">
-        {links.map(({ text, href }) => <a href={href} class="title-link">{text}</a>)}
-      </nav>
+      </p>
+    </div>
+    <div class="md:text-right">
+      <ul class="flex flex-wrap justify-center md:-mr-2 mb-2">
+        {socialLinks.map(({ ariaLabel, href, icon }) => (
+          <li>
+            <a
+              class="icon-button"
+              aria-label={ariaLabel}
+              href={href}
+              target="_blank"
+              rel="noopener"
+              data-analytics={'footer-social-' + ariaLabel}
+            >
+              <Icon name={icon} class="w-5 h-5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="action-link" href="#top">
+        Back to top <Icon name="tabler:arrow-up" />
+      </a>
     </div>
   </div>
 </footer>

@@ -36,18 +36,15 @@ export const headerData = {
   actions: [{ type: 'button', text: 'Contact', href: getContactPermalink() }],
 };
 
-export const footerData = {
-  links: [...headerData.links, ...headerData.actions],
-  socialLinks: [
-    { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: youTubeChannelUrlSubscribe },
-    { ariaLabel: 'Bluesky', icon: 'tabler:brand-bluesky', href: blueskyUrl },
-    { ariaLabel: 'Linkedin', icon: 'tabler:brand-linkedin', href: linkedinUrl },
-    { ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: 'https://discord.gg/bqwyEa6We6' },
-    { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/Balastrong' },
-    { ariaLabel: 'Twitter', icon: 'tabler:brand-twitter', href: twitterUrl },
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-  ],
-};
+export const socialLinks = [
+  { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: youTubeChannelUrlSubscribe },
+  { ariaLabel: 'Bluesky', icon: 'tabler:brand-bluesky', href: blueskyUrl },
+  { ariaLabel: 'Linkedin', icon: 'tabler:brand-linkedin', href: linkedinUrl },
+  { ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: 'https://discord.gg/bqwyEa6We6' },
+  { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/Balastrong' },
+  { ariaLabel: 'Twitter', icon: 'tabler:brand-twitter', href: twitterUrl },
+  { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
+];
 
 export const seriesNames = {
   'copilot-x': 'Copilot X',

@@ -3,7 +3,7 @@ import Layout from '~/layouts/BaseLayout.astro';
 import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 
-import { headerData, footerData } from '~/data';
+import { headerData } from '~/data';
 
 import { type MetaSEO } from '~/types';
 
@@ -23,6 +23,6 @@ const { meta, lang } = Astro.props;
     <slot />
   </main>
   <slot name="footer">
-    <Footer {...footerData} />
+    <Footer />
   </slot>
 </Layout>
