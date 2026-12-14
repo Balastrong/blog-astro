@@ -9,7 +9,7 @@ const CONFIG = {
 
   title: 'Leonardo Montini',
   description:
-    "Technical content on Open Source, Web Development, GitHub and Visual Studio Code. I'm Leonardo Montini and that's what I like to talk about, let's get in touch!",
+    'Leonardo Montini, software engineer and DevRel. I speak at conferences, build open source tools and share what I learn in articles and videos.',
   defaultImage,
 
   defaultTheme: 'system', // Values: "system" | "light" | "dark" | "light:only" | "dark:only"
