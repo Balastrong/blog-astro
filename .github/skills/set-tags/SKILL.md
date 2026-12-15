@@ -1,7 +1,8 @@
 ---
+name: set-tags
 description: Analyze the current blog post and set the most appropriate tags from the existing tag list. Creates new tags only when truly necessary for SEO.
+disable-model-invocation: true
 ---
-
 Analyze the currently open `index.mdx` blog post and set the most appropriate tags in its frontmatter.
 
 ## Existing Tags

@@ -1,8 +1,8 @@
 ---
-agent: agent
-model: Gemini 3 Pro (Preview) (copilot)
+name: sub-to-article
+description: sub-to-article
+disable-model-invocation: true
 ---
-
 If there is no `subtitles.md` file in the project root, reply with exactly:
 
 "No subtitles file found, put it in the root of the project and try again."

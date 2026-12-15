@@ -1,7 +1,8 @@
 ---
-description: Audit and improve the frontmatter of the current blog post. Ensures all required fields are present, the title and description are SEO-optimized, and tags are well-chosen.
+name: frontmatter
+description: "Audit and improve the frontmatter of the current blog post. Ensures all required fields are present, the title and description are SEO-optimized, and tags are well-chosen."
+disable-model-invocation: true
 ---
-
 Audit and improve the frontmatter of the currently open `index.mdx` blog post.
 
 ## Schema

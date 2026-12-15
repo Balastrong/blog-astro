@@ -1,7 +1,8 @@
 ---
-agent: agent
+name: localize
+description: localize
+disable-model-invocation: true
 ---
-
 Take the current article in `index.mdx` and localize it in the requested language.
 
 It's localization, not straight translation. Make sure to keep the flow but adapt some sentences or expressions if they sound differently in the target language and don't exactly translate word by word as usually it would sound odd to a native speaker.
